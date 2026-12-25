@@ -8,17 +8,18 @@ export default function Footer() {
       style={{
         background: '#080808',
         borderTop: '1px solid #0a2a0a',
-        padding: 'clamp(24px, 5vw, 40px) clamp(12px, 4vw, 40px) 24px',
+        padding: 'var(--pad-y) var(--pad-x) calc(var(--pad-y) * 0.4)',
         fontFamily: 'JetBrains Mono, monospace',
+        fontSize: 'var(--fs-base)',
       }}
     >
-      <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+      <div style={{ maxWidth: 'var(--mw-xl)', margin: '0 auto' }}>
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-            gap: '32px',
-            marginBottom: '32px',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(clamp(160px,14vw,280px), 1fr))',
+            gap: 'var(--gap)',
+            marginBottom: 'var(--gap)',
           }}
         >
           {/* Brand */}
