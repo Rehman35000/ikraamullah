@@ -1,119 +1,111 @@
-import { motion } from 'framer-motion';
+import { Reveal, Section, SectionHeading } from './Section';
 import { certifications } from '../data/content';
 
 export default function Certifications() {
   return (
-    <section
-      id="certifications"
-      className="section-outer"
-    >
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-      >
-        <div style={{ marginBottom: '40px', fontFamily: 'JetBrains Mono, monospace' }}>
-          <div style={{ color: '#3d7d3d', fontSize: '12px', marginBottom: '4px' }}>
-            ┌──(root㉿ikram)-[~/certifications]
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <span style={{ color: '#00ff41' }}>└─$</span>
-            <span style={{ color: '#7fff7f', fontSize: '14px' }}>
-              ls -la certs/ | grep VERIFIED
-            </span>
-          </div>
-        </div>
+    <Section id="certifications">
+      <SectionHeading
+        eyebrow="CREDENTIALS"
+        title="Certificates & Licences"
+        subtitle="Credentials I've earned to sharpen and validate my skills."
+      />
 
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns:
-              'repeat(auto-fill, minmax(min(100%, clamp(280px, 24vw, 460px)), 1fr))',
-            gap: 'var(--gap)',
-          }}
-        >
-          {certifications.map((cert, i) => (
-            <motion.div
-              key={cert.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.08, duration: 0.4 }}
-              className="terminal"
-              style={{ transition: 'border-color 0.3s, box-shadow 0.3s' }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = '#00ff4133';
-                e.currentTarget.style.boxShadow = '0 0 15px #00ff4111';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = '#0a2a0a';
-                e.currentTarget.style.boxShadow = 'none';
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fill, minmax(clamp(260px, 24vw, 360px), 1fr))',
+          gap: 'var(--gap)',
+        }}
+      >
+        {certifications.map((cert, i) => (
+          <Reveal key={cert.title} delay={(i % 3) * 0.07}>
+            <div
+              className="glass"
+              style={{
+                overflow: 'hidden',
+                borderRadius: 'var(--radius)',
+                height: '100%',
+                display: 'flex',
+                flexDirection: 'column',
               }}
             >
+              {/* Image preview */}
               {cert.image && (
-                <div
-                  style={{
-                    height: '140px',
-                    overflow: 'hidden',
-                    background: '#080808',
-                  }}
-                >
+                <div style={{ height: 130, overflow: 'hidden', background: '#0a110e', flexShrink: 0 }}>
                   <img
                     src={cert.image}
-                    alt={cert.title}
+                    alt={`${cert.title} certificate`}
                     loading="lazy"
                     style={{
                       width: '100%',
                       height: '100%',
                       objectFit: 'cover',
-                      opacity: 0.6,
-                      filter: 'saturate(0.3) brightness(0.9)',
-                      transition: 'all 0.4s',
+                      opacity: 0.7,
+                      filter: 'saturate(0.4)',
+                      transition: 'all 0.3s',
                     }}
                     onMouseEnter={(e) => {
-                      e.target.style.opacity = '0.9';
-                      e.target.style.filter = 'saturate(0.7) brightness(1)';
+                      e.target.style.opacity = '0.95';
+                      e.target.style.filter = 'saturate(0.8)';
                     }}
                     onMouseLeave={(e) => {
-                      e.target.style.opacity = '0.6';
-                      e.target.style.filter = 'saturate(0.3) brightness(0.9)';
+                      e.target.style.opacity = '0.7';
+                      e.target.style.filter = 'saturate(0.4)';
                     }}
                   />
                 </div>
               )}
-              <div style={{ padding: '16px', fontFamily: 'JetBrains Mono, monospace' }}>
+
+              <div style={{ padding: '16px 18px', flex: 1, display: 'flex', flexDirection: 'column' }}>
                 <div
                   style={{
                     display: 'flex',
                     justifyContent: 'space-between',
                     alignItems: 'center',
-                    marginBottom: '8px',
+                    marginBottom: 6,
                   }}
                 >
                   <span
                     style={{
-                      color: '#00ff41',
-                      fontSize: '10px',
-                      textShadow: '0 0 8px #00ff4155',
+                      color: '#00ff87',
+                      fontSize: 9,
+                      letterSpacing: '0.1em',
+                      fontFamily: 'JetBrains Mono, monospace',
                     }}
                   >
-                    [✓] VERIFIED
+                    [✓ VERIFIED]
                   </span>
-                  <span style={{ color: '#3d7d3d', fontSize: '10px' }}>{cert.year}</span>
+                  <span
+                    style={{
+                      color: '#3a5a42',
+                      fontSize: 9,
+                      fontFamily: 'JetBrains Mono, monospace',
+                    }}
+                  >
+                    {cert.year}
+                  </span>
                 </div>
                 <div
                   style={{
-                    color: '#00d9ff',
-                    fontSize: '12px',
-                    fontWeight: 'bold',
-                    marginBottom: '4px',
-                    lineHeight: '1.4',
+                    color: '#f0fff4',
+                    fontSize: 'var(--fs-sm)',
+                    fontWeight: 700,
+                    lineHeight: 1.4,
+                    marginBottom: 4,
+                    fontFamily: 'JetBrains Mono, monospace',
+                    flex: 1,
                   }}
                 >
                   {cert.title}
                 </div>
-                <div style={{ color: '#3d7d3d', fontSize: '11px', marginBottom: '12px' }}>
+                <div
+                  style={{
+                    color: '#3a5a42',
+                    fontSize: 9,
+                    marginBottom: 12,
+                    fontFamily: 'JetBrains Mono, monospace',
+                  }}
+                >
                   {cert.issuer}
                 </div>
                 {cert.url && (
@@ -122,32 +114,35 @@ export default function Certifications() {
                     target="_blank"
                     rel="noreferrer"
                     style={{
-                      color: '#00ff41',
-                      fontSize: '11px',
+                      color: '#00ff87',
+                      fontSize: 10,
                       textDecoration: 'none',
-                      border: '1px solid #00ff4133',
+                      border: '1px solid rgba(0, 255, 135, 0.2)',
                       padding: '4px 10px',
-                      borderRadius: '3px',
+                      borderRadius: 4,
                       transition: 'all 0.2s',
                       fontFamily: 'JetBrains Mono, monospace',
+                      display: 'inline-block',
+                      letterSpacing: '0.04em',
+                      alignSelf: 'flex-start',
                     }}
                     onMouseEnter={(e) => {
-                      e.target.style.background = '#001a00';
-                      e.target.style.boxShadow = '0 0 8px #00ff4133';
+                      e.target.style.borderColor = '#00ff87';
+                      e.target.style.background = 'rgba(0, 255, 135, 0.06)';
                     }}
                     onMouseLeave={(e) => {
+                      e.target.style.borderColor = 'rgba(0, 255, 135, 0.2)';
                       e.target.style.background = 'transparent';
-                      e.target.style.boxShadow = 'none';
                     }}
                   >
-                    ./verify --cert
+                    Verify ↗
                   </a>
                 )}
               </div>
-            </motion.div>
-          ))}
-        </div>
-      </motion.div>
-    </section>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
   );
 }

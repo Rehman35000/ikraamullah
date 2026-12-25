@@ -1,143 +1,148 @@
-import { motion } from 'framer-motion';
+import { Reveal, Section, SectionHeading } from './Section';
 import { timeline } from '../data/content';
 
-export default function Experience() {
+function TimelineEntry({ entry, delay }) {
+  const isEdu = entry.type === 'education';
+  const dotColor = isEdu ? '#00d9ff' : '#00ff87';
+
   return (
-    <section
-      id="experience"
-      className="section-outer"
-      style={{ maxWidth: 'var(--mw-lg)' }}
-    >
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
+    <Reveal delay={delay}>
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'clamp(100px, 14vw, 180px) 1fr',
+          gap: 24,
+          padding: '24px 0',
+          borderBottom: '1px solid rgba(0, 255, 135, 0.07)',
+        }}
+        className="timeline-entry"
       >
-        <div style={{ marginBottom: '40px', fontFamily: 'JetBrains Mono, monospace' }}>
-          <div style={{ color: '#3d7d3d', fontSize: '12px', marginBottom: '4px' }}>
-            ┌──(root㉿ikram)-[~/experience]
+        {/* Left: date + org */}
+        <div
+          style={{
+            textAlign: 'right',
+            paddingRight: 24,
+            borderRight: '2px solid rgba(0, 255, 135, 0.15)',
+          }}
+        >
+          <div
+            style={{
+              color: isEdu ? '#00d9ff' : '#00ff87',
+              fontSize: 'var(--fs-sm)',
+              marginBottom: 4,
+              fontFamily: 'JetBrains Mono, monospace',
+            }}
+          >
+            {entry.period}
           </div>
           <div
             style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '10px',
-              marginBottom: '8px',
+              color: '#3a5a42',
+              fontSize: 'var(--fs-xs)',
+              fontFamily: 'JetBrains Mono, monospace',
             }}
           >
-            <span style={{ color: '#00ff41' }}>└─$</span>
-            <span style={{ color: '#7fff7f', fontSize: '14px' }}>
-              cat history.log | sort -r
-            </span>
-          </div>
-          <div style={{ color: '#3d7d3d', fontSize: '11px' }}>
-            {timeline.length} entries found | Experience &amp; Education Timeline
+            {entry.org}
           </div>
         </div>
 
-        <div className="terminal">
-          <div className="terminal-header">
-            <span className="terminal-dot terminal-dot-red" />
-            <span className="terminal-dot terminal-dot-yellow" />
-            <span className="terminal-dot terminal-dot-green" />
-            <span
+        {/* Right: role + description */}
+        <div style={{ position: 'relative', paddingLeft: 24 }}>
+          {/* Dot on the timeline line */}
+          <div
+            style={{
+              position: 'absolute',
+              left: -6,
+              top: 4,
+              width: 12,
+              height: 12,
+              borderRadius: '50%',
+              background: dotColor,
+              boxShadow: `0 0 10px ${dotColor}66`,
+              flexShrink: 0,
+            }}
+          />
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6, flexWrap: 'wrap' }}>
+            <div
               style={{
-                marginLeft: '12px',
-                color: '#3d7d3d',
-                fontSize: '12px',
+                color: '#f0fff4',
+                fontSize: 'var(--fs-md)',
+                fontWeight: 700,
                 fontFamily: 'JetBrains Mono, monospace',
               }}
             >
-              history.log
-            </span>
-          </div>
-          <div
-            style={{
-              padding: '20px',
-              fontFamily: 'JetBrains Mono, monospace',
-              fontSize: '13px',
-            }}
-          >
-            {timeline.map((entry, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, x: -10 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08, duration: 0.4 }}
+              {entry.title}
+            </div>
+            {isEdu && (
+              <span
                 style={{
-                  borderBottom:
-                    i < timeline.length - 1 ? '1px solid #0a2a0a' : 'none',
-                  padding: '16px 0',
-                  display: 'grid',
-                  gridTemplateColumns: '24px 1fr',
-                  gap: '16px',
-                  alignItems: 'start',
+                  background: 'rgba(0, 217, 255, 0.1)',
+                  color: '#00d9ff',
+                  fontSize: 9,
+                  padding: '2px 8px',
+                  borderRadius: 3,
+                  border: '1px solid rgba(0, 217, 255, 0.3)',
+                  fontFamily: 'JetBrains Mono, monospace',
+                  letterSpacing: '0.06em',
+                  flexShrink: 0,
                 }}
               >
-                {/* Icon */}
-                <div
-                  style={{
-                    color: '#3d7d3d',
-                    fontSize: '11px',
-                    paddingTop: '2px',
-                    textAlign: 'right',
-                  }}
-                >
-                  {entry.type === 'education' ? '🎓' : '●'}
-                </div>
-                <div>
-                  <div
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'flex-start',
-                      flexWrap: 'wrap',
-                      gap: '4px',
-                      marginBottom: '4px',
-                    }}
-                  >
-                    <span
-                      style={{
-                        color: '#00ff41',
-                        fontSize: '13px',
-                        textShadow: '0 0 8px #00ff4155',
-                      }}
-                    >
-                      {entry.title}
-                    </span>
-                    <span style={{ color: '#00d9ff', fontSize: '11px' }}>
-                      [{entry.period}]
-                    </span>
-                  </div>
-                  <div style={{ color: '#00cc33', fontSize: '12px', marginBottom: '6px' }}>
-                    <span style={{ color: '#3d7d3d' }}>@</span> {entry.org}
-                    {entry.type === 'education' && (
-                      <span
-                        style={{ color: '#ffff00', marginLeft: '8px', fontSize: '10px' }}
-                      >
-                        [EDUCATION]
-                      </span>
-                    )}
-                  </div>
-                  <div
-                    style={{
-                      color: '#7fff7f',
-                      fontSize: '12px',
-                      lineHeight: '1.6',
-                      paddingLeft: '8px',
-                      borderLeft: '2px solid #0a2a0a',
-                    }}
-                  >
-                    {entry.description}
-                  </div>
-                </div>
-              </motion.div>
-            ))}
+                EDU
+              </span>
+            )}
           </div>
+
+          <p
+            style={{
+              color: '#8aab90',
+              fontSize: 'var(--fs-sm)',
+              lineHeight: 1.65,
+              fontFamily: 'JetBrains Mono, monospace',
+            }}
+          >
+            {entry.description}
+          </p>
         </div>
-      </motion.div>
-    </section>
+      </div>
+    </Reveal>
+  );
+}
+
+export default function Experience() {
+  return (
+    <Section id="experience">
+      <SectionHeading
+        eyebrow="TIMELINE"
+        title="Experience & Education"
+        subtitle="My journey so far — where I've worked and what I've studied."
+      />
+
+      <div style={{ maxWidth: 800, margin: '0 auto' }}>
+        {timeline.map((entry, i) => (
+          <TimelineEntry
+            key={`${entry.title}-${entry.period}`}
+            entry={entry}
+            delay={(i % 4) * 0.06}
+          />
+        ))}
+      </div>
+
+      <style>{`
+        @media (max-width: 600px) {
+          .timeline-entry {
+            grid-template-columns: 1fr !important;
+          }
+          .timeline-entry > div:first-child {
+            text-align: left !important;
+            padding-right: 0 !important;
+            border-right: none !important;
+            border-bottom: 1px solid rgba(0, 255, 135, 0.1);
+            padding-bottom: 8px;
+            margin-bottom: 4px;
+          }
+        }
+      `}</style>
+    </Section>
   );
 }

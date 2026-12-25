@@ -2,376 +2,371 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ─── Tailwind theme tokens ─── */
+/* ---------- Design tokens ---------- */
 @theme {
-  --font-sans: 'JetBrains Mono', ui-monospace, 'Courier New', monospace;
-  --font-display: 'JetBrains Mono', ui-monospace, 'Courier New', monospace;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'Courier New', monospace;
-
-  --color-green: #00ff41;
-  --color-green-dim: #00cc33;
-  --color-green-dark: #003300;
-  --color-green-muted: #1a4a1a;
-  --color-green-light: #7fff7f;
-  --color-cyan: #00d9ff;
-  --color-red-terminal: #ff0040;
-  --color-yellow-terminal: #ffff00;
-
-  --color-bg: #000000;
-  --color-surface: #080808;
-  --color-card: #0d0d0d;
-  --color-border: #0a2a0a;
-  --color-border-bright: #00ff4133;
-
-  --animate-blink: blink 1s step-end infinite;
-  --animate-glow-pulse: glowPulse 2.4s ease-in-out infinite;
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-glitch: glitch 2s infinite;
-  --animate-scan: scanMove 8s linear infinite;
+  --font-sans: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* ─── Keyframes ─── */
+/* ---------- Keyframes ---------- */
 @keyframes blink {
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
 }
+
 @keyframes glowPulse {
-  0%, 100% { box-shadow: 0 0 5px #00ff4155, 0 0 10px #00ff4133; }
-  50%       { box-shadow: 0 0 20px #00ff4188, 0 0 40px #00ff4144; }
+  0%, 100% { box-shadow: 0 0 6px #00ff87, 0 0 12px #00ff87; }
+  50% { box-shadow: 0 0 14px #00ff87, 0 0 28px #00ff87, 0 0 40px #00ff8755; }
 }
+
 @keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50%       { transform: translateY(-8px); }
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
 }
+
 @keyframes glitch {
-  0%, 90%, 100% { transform: none; clip-path: none; }
-  91% { transform: skew(-0.5deg) translateX(-2px); clip-path: polygon(0 20%,100% 20%,100% 40%,0 40%); }
-  92% { transform: skew(0.5deg)  translateX(2px);  clip-path: polygon(0 60%,100% 60%,100% 80%,0 80%); }
-  93% { transform: none; clip-path: none; }
+  0%, 100% { transform: translateX(0); clip-path: inset(0 0 100% 0); }
+  10% { transform: translateX(-2px); clip-path: inset(10% 0 80% 0); }
+  20% { transform: translateX(2px); clip-path: inset(30% 0 50% 0); }
+  30% { transform: translateX(0); clip-path: inset(60% 0 30% 0); }
+  40% { transform: translateX(-1px); clip-path: inset(0 0 100% 0); }
 }
-@keyframes scanMove {
-  0%   { transform: translateY(-100%); }
+
+@keyframes typewriter {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
   100% { transform: translateY(100vh); }
 }
 
-/* ══════════════════════════════════════════════════════════════
-   FLUID SCALE SYSTEM
-   CSS custom properties cascade through every breakpoint.
-   All sizes are defined once here and referenced everywhere.
-   ══════════════════════════════════════════════════════════════ */
+/* ---------- CSS Custom Properties ---------- */
 :root {
-  /* ── Typography ── */
-  --fs-xs:   10px;   /* tiny labels          */
-  --fs-sm:   11px;   /* meta / dim text      */
-  --fs-base: 13px;   /* body / terminal      */
-  --fs-md:   14px;   /* slightly larger body */
-  --fs-lg:   16px;   /* section sub-heading  */
-  --fs-xl:   20px;   /* stats / small title  */
-  --fs-2xl:  28px;   /* hero name small      */
-  --fs-3xl:  clamp(28px, 5vw, 48px); /* hero name fluid */
+  --green:   #00ff87;
+  --cyan:    #00d9ff;
+  --bg:      #000000;
+  --surface: #060a08;
+  --card:    #0a110e;
 
-  /* ── Spacing ── */
-  --pad-x:        24px;   /* horizontal section padding   */
-  --pad-y:        80px;   /* vertical section padding     */
-  --pad-hero-top: 100px;  /* hero top (clears navbar)     */
-  --pad-terminal: 24px 28px; /* terminal body padding     */
-  --gap:          20px;   /* card/grid gap                */
-  --gap-sm:       8px;
+  /* Typography scale */
+  --fs-xs:   10px;
+  --fs-sm:   11px;
+  --fs-base: 13px;
+  --fs-md:   14px;
+  --fs-lg:   17px;
+  --fs-xl:   22px;
+  --fs-2xl:  36px;
+  --fs-hero: clamp(32px, 5vw, 64px);
+
+  /* Spacing */
+  --pad-x:        24px;
+  --pad-y:        80px;
+  --pad-hero-top: 100px;
+  --gap:          20px;
   --gap-md:       14px;
+  --gap-sm:       12px;
+  --radius:       8px;
 
-  /* ── Max widths ── */
-  --mw-xl:  1200px;  /* main sections   */
-  --mw-lg:  900px;   /* narrow sections */
-  --mw-md:  1000px;  /* contact         */
-  --mw-hero: 860px;  /* hero terminal   */
-  --mw-nav:  1200px; /* navbar inner    */
-
-  /* ── Terminal header ── */
-  --th-pad: 10px 16px;
-  --dot-sz: 12px;
+  /* Max widths */
+  --mw-xl:   1200px;
+  --mw-lg:   900px;
+  --mw-md:   1000px;
+  --mw-hero: 1100px;
+  --mw-nav:  1200px;
 }
 
-/* ── 1440 px ─ large laptops ── */
+/* 1440px breakpoint — moderate scale-up */
 @media (min-width: 1440px) {
   :root {
-    --fs-xs:   11px;
-    --fs-sm:   12px;
-    --fs-base: 14px;
-    --fs-md:   15px;
-    --fs-lg:   18px;
-    --fs-xl:   22px;
-    --fs-2xl:  32px;
+    --fs-xs:   10.8px;
+    --fs-sm:   11.9px;
+    --fs-base: 14.04px;
+    --fs-md:   15.12px;
+    --fs-lg:   18.36px;
+    --fs-xl:   23.76px;
+    --fs-2xl:  38.88px;
+    --fs-hero: clamp(36px, 5.5vw, 70px);
 
-    --pad-x:        40px;
+    --pad-x:        36px;
     --pad-y:        100px;
-    --pad-hero-top: 110px;
-    --pad-terminal: 28px 32px;
-    --gap:          24px;
-    --gap-sm:       10px;
-    --gap-md:       16px;
+    --pad-hero-top: 120px;
+    --gap:          22px;
 
-    --mw-xl:   1360px;
-    --mw-lg:   1050px;
-    --mw-md:   1150px;
-    --mw-hero: 1000px;
-    --mw-nav:  1360px;
-    --th-pad: 12px 18px;
-    --dot-sz: 13px;
+    --mw-xl:   1344px;
+    --mw-lg:   1008px;
+    --mw-md:   1120px;
+    --mw-hero: 1232px;
+    --mw-nav:  1344px;
   }
 }
 
-/* ── 1920 px ─ FHD monitors ── */
+/* 1920px breakpoint */
 @media (min-width: 1920px) {
   :root {
-    --fs-xs:   13px;
-    --fs-sm:   14px;
-    --fs-base: 16px;
-    --fs-md:   17px;
-    --fs-lg:   21px;
-    --fs-xl:   26px;
-    --fs-2xl:  38px;
+    --fs-xs:   12.2px;
+    --fs-sm:   13.42px;
+    --fs-base: 15.86px;
+    --fs-md:   17.08px;
+    --fs-lg:   20.74px;
+    --fs-xl:   26.84px;
+    --fs-2xl:  43.92px;
+    --fs-hero: clamp(42px, 6vw, 80px);
 
     --pad-x:        60px;
     --pad-y:        120px;
-    --pad-hero-top: 120px;
-    --pad-terminal: 32px 40px;
-    --gap:          28px;
-    --gap-sm:       12px;
-    --gap-md:       18px;
+    --pad-hero-top: 140px;
+    --gap:          26px;
 
-    --mw-xl:   1600px;
-    --mw-lg:   1250px;
-    --mw-md:   1350px;
-    --mw-hero: 1200px;
-    --mw-nav:  1600px;
-    --th-pad: 14px 20px;
-    --dot-sz: 14px;
+    --mw-xl:   1560px;
+    --mw-lg:   1170px;
+    --mw-md:   1300px;
+    --mw-hero: 1430px;
+    --mw-nav:  1560px;
   }
 }
 
-/* ── 2560 px ─ QHD / 2K ── */
+/* 2560px breakpoint */
 @media (min-width: 2560px) {
   :root {
-    --fs-xs:   15px;
-    --fs-sm:   17px;
-    --fs-base: 19px;
-    --fs-md:   21px;
-    --fs-lg:   26px;
-    --fs-xl:   32px;
-    --fs-2xl:  48px;
+    --fs-xs:   14.5px;
+    --fs-sm:   15.95px;
+    --fs-base: 18.85px;
+    --fs-md:   20.3px;
+    --fs-lg:   24.65px;
+    --fs-xl:   31.9px;
+    --fs-2xl:  52.2px;
+    --fs-hero: clamp(52px, 6.5vw, 96px);
 
     --pad-x:        80px;
-    --pad-y:        140px;
-    --pad-hero-top: 140px;
-    --pad-terminal: 40px 48px;
-    --gap:          36px;
-    --gap-sm:       16px;
-    --gap-md:       24px;
+    --pad-y:        150px;
+    --pad-hero-top: 180px;
+    --gap:          32px;
 
-    --mw-xl:   2000px;
-    --mw-lg:   1600px;
-    --mw-md:   1750px;
-    --mw-hero: 1550px;
-    --mw-nav:  2000px;
-    --th-pad: 16px 24px;
-    --dot-sz: 16px;
+    --mw-xl:   1920px;
+    --mw-lg:   1440px;
+    --mw-md:   1600px;
+    --mw-hero: 1760px;
+    --mw-nav:  1920px;
   }
 }
 
-/* ── 3840 px ─ 4K ── */
+/* 3840px breakpoint */
 @media (min-width: 3840px) {
   :root {
-    --fs-xs:   20px;
-    --fs-sm:   23px;
-    --fs-base: 26px;
-    --fs-md:   28px;
-    --fs-lg:   34px;
-    --fs-xl:   42px;
-    --fs-2xl:  64px;
+    --fs-xs:   19px;
+    --fs-sm:   20.9px;
+    --fs-base: 24.7px;
+    --fs-md:   26.6px;
+    --fs-lg:   32.3px;
+    --fs-xl:   41.8px;
+    --fs-2xl:  68.4px;
+    --fs-hero: clamp(70px, 7vw, 128px);
 
     --pad-x:        120px;
-    --pad-y:        180px;
-    --pad-hero-top: 180px;
-    --pad-terminal: 56px 64px;
+    --pad-y:        200px;
+    --pad-hero-top: 240px;
     --gap:          48px;
-    --gap-sm:       22px;
-    --gap-md:       32px;
 
-    --mw-xl:   3000px;
-    --mw-lg:   2400px;
-    --mw-md:   2600px;
-    --mw-hero: 2300px;
-    --mw-nav:  3000px;
-    --th-pad: 20px 32px;
-    --dot-sz: 20px;
+    --mw-xl:   2880px;
+    --mw-lg:   2160px;
+    --mw-md:   2400px;
+    --mw-hero: 2640px;
+    --mw-nav:  2880px;
   }
 }
 
-/* ── 7680 px ─ 8K ── */
+/* 7680px breakpoint */
 @media (min-width: 7680px) {
   :root {
-    --fs-xs:   36px;
-    --fs-sm:   40px;
-    --fs-base: 46px;
-    --fs-md:   50px;
-    --fs-lg:   60px;
-    --fs-xl:   72px;
-    --fs-2xl:  110px;
+    --fs-xs:   34px;
+    --fs-sm:   37.4px;
+    --fs-base: 44.2px;
+    --fs-md:   47.6px;
+    --fs-lg:   57.8px;
+    --fs-xl:   74.8px;
+    --fs-2xl:  122.4px;
+    --fs-hero: clamp(120px, 8vw, 220px);
 
-    --pad-x:        200px;
-    --pad-y:        280px;
-    --pad-hero-top: 280px;
-    --pad-terminal: 90px 110px;
-    --gap:          80px;
-    --gap-sm:       36px;
-    --gap-md:       56px;
+    --pad-x:        220px;
+    --pad-y:        360px;
+    --pad-hero-top: 420px;
+    --gap:          90px;
 
-    --mw-xl:   5600px;
-    --mw-lg:   4500px;
-    --mw-md:   4800px;
-    --mw-hero: 4300px;
-    --mw-nav:  5600px;
-    --th-pad: 36px 56px;
-    --dot-sz: 36px;
+    --mw-xl:   5400px;
+    --mw-lg:   4050px;
+    --mw-md:   4500px;
+    --mw-hero: 4950px;
+    --mw-nav:  5400px;
   }
 }
 
-/* ── 15000 px ─ ultra wide / 17900 px ── */
+/* 15000px breakpoint */
 @media (min-width: 15000px) {
   :root {
-    --fs-xs:   64px;
-    --fs-sm:   72px;
-    --fs-base: 82px;
-    --fs-md:   90px;
-    --fs-lg:   108px;
-    --fs-xl:   128px;
-    --fs-2xl:  200px;
+    --fs-xs:   60px;
+    --fs-sm:   66px;
+    --fs-base: 78px;
+    --fs-md:   84px;
+    --fs-lg:   102px;
+    --fs-xl:   132px;
+    --fs-2xl:  216px;
+    --fs-hero: clamp(200px, 8.5vw, 384px);
 
-    --pad-x:        360px;
-    --pad-y:        500px;
-    --pad-hero-top: 500px;
-    --pad-terminal: 160px 200px;
-    --gap:          140px;
-    --gap-sm:       64px;
-    --gap-md:       100px;
+    --pad-x:        420px;
+    --pad-y:        650px;
+    --pad-hero-top: 760px;
+    --gap:          160px;
 
-    --mw-xl:   10000px;
-    --mw-lg:   8000px;
-    --mw-md:   8800px;
-    --mw-hero: 7600px;
-    --mw-nav:  10000px;
-    --th-pad: 64px 100px;
-    --dot-sz: 64px;
+    --mw-xl:   9600px;
+    --mw-lg:   7200px;
+    --mw-md:   8000px;
+    --mw-hero: 8800px;
+    --mw-nav:  9600px;
   }
 }
 
-/* ══════════════════════════════════════════════════════════════
-   BASE LAYER
-   ══════════════════════════════════════════════════════════════ */
+/* ---------- Base layer ---------- */
 @layer base {
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
-    background: #000000;
-    /* Fluid root font size — all rem units scale with this */
-    font-size: clamp(13px, calc(0.3vw + 9px), 82px);
+    background: var(--bg);
   }
 
   body {
-    background: #000000;
-    color: #7fff7f;
-    font-family: 'JetBrains Mono', ui-monospace, 'Courier New', monospace;
+    background: var(--bg);
+    color: #8aab90;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: var(--fs-base);
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'JetBrains Mono', ui-monospace, 'Courier New', monospace;
-    color: #00ff41;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #f0fff4;
+    line-height: 1.2;
   }
 
-  section[id] { scroll-margin-top: 5rem; }
+  section[id] {
+    scroll-margin-top: 72px;
+  }
 
-  ::selection { background: #00ff4133; color: #00ff41; }
+  ::selection {
+    background: rgba(0, 255, 135, 0.2);
+    color: #f0fff4;
+  }
 
-  ::-webkit-scrollbar       { width: clamp(4px, 0.4vw, 16px); }
-  ::-webkit-scrollbar-track { background: #000000; }
-  ::-webkit-scrollbar-thumb { background: #00ff4155; border-radius: 3px; }
-  ::-webkit-scrollbar-thumb:hover { background: #00ff41; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #060a08; }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 255, 135, 0.2);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 255, 135, 0.4);
+  }
 }
 
-/* ══════════════════════════════════════════════════════════════
-   UTILITY LAYER
-   ══════════════════════════════════════════════════════════════ */
+/* ---------- Utility layer ---------- */
 @layer utilities {
-  .text-green       { color: #00ff41; }
-  .text-green-dim   { color: #00cc33; }
-  .text-green-light { color: #7fff7f; }
-  .text-cyan        { color: #00d9ff; }
-  .text-red-terminal    { color: #ff0040; }
-  .text-yellow-terminal { color: #ffff00; }
 
-  /* ── Layout containers ── */
+  /* Glass card */
+  .glass {
+    background: rgba(0, 255, 135, 0.03);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 255, 135, 0.10);
+    border-radius: var(--radius);
+  }
+  .glass:hover {
+    border-color: rgba(0, 255, 135, 0.28);
+    box-shadow: 0 0 24px rgba(0, 255, 135, 0.06);
+  }
+
+  /* Terminal window chrome */
+  .terminal-window {
+    background: #060a08;
+    border: 1px solid rgba(0, 255, 135, 0.15);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .terminal-bar {
+    background: #0a110e;
+    border-bottom: 1px solid rgba(0, 255, 135, 0.10);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+  .dot-r { background: #ff5f57; }
+  .dot-y { background: #ffbd2e; }
+  .dot-g { background: #28ca41; }
+
+  /* Animated gradient border */
+  .border-glow {
+    position: relative;
+  }
+  .border-glow::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: calc(var(--radius) + 1px);
+    background: linear-gradient(135deg, #00ff87, #00d9ff, #00ff87);
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: -1;
+  }
+  .border-glow:hover::before { opacity: 0.4; }
+
+  /* Section layout */
   .section-outer {
     padding: var(--pad-y) var(--pad-x);
     max-width: var(--mw-xl);
     margin: 0 auto;
   }
 
+  /* Hero section */
   .hero-section {
     min-height: 100vh;
     display: flex;
     align-items: center;
-    padding: var(--pad-hero-top) var(--pad-x) calc(var(--pad-y) * 0.75);
-    max-width: var(--mw-xl);
+    padding: var(--pad-hero-top) var(--pad-x) var(--pad-y);
+    max-width: var(--mw-hero);
     margin: 0 auto;
   }
 
-  /* ── Terminal chrome ── */
-  .terminal {
-    background: #0d0d0d;
-    border: 1px solid #0a2a0a;
-    border-radius: clamp(4px, 0.4vw, 12px);
-    overflow: hidden;
-  }
-  .terminal:hover { border-color: #00ff4133; }
-
-  .terminal-header {
-    background: #111111;
-    border-bottom: 1px solid #0a2a0a;
-    padding: var(--th-pad);
-    display: flex;
+  /* Grid layouts */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(32px, 5vw, 80px);
     align-items: center;
-    gap: clamp(6px, 0.5vw, 20px);
   }
-
-  .terminal-dot {
-    width: var(--dot-sz);
-    height: var(--dot-sz);
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-  .terminal-dot-red    { background: #ff5f57; }
-  .terminal-dot-yellow { background: #ffbd2e; }
-  .terminal-dot-green  { background: #28ca41; }
-
-  /* ── Terminal body (applied via class) ── */
-  .hero-terminal-body {
-    padding: var(--pad-terminal);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: var(--fs-base);
-    line-height: 1.8;
-  }
-
-  /* ── Grids ── */
   .about-grid {
     display: grid;
-    grid-template-columns: minmax(0, clamp(180px, 18vw, 320px)) 1fr;
+    grid-template-columns: minmax(0, clamp(240px, 28%, 360px)) 1fr;
     gap: var(--gap);
+    align-items: start;
   }
   .contact-grid {
     display: grid;
-    grid-template-columns: minmax(0, clamp(260px, 22vw, 380px)) 1fr;
+    grid-template-columns: minmax(0, clamp(280px, 32%, 380px)) 1fr;
     gap: var(--gap);
   }
   .form-row {
@@ -380,181 +375,167 @@
     gap: var(--gap-md);
   }
 
-  /* ── Glow effects ── */
-  .glow-green       { box-shadow: 0 0 10px #00ff4133, 0 0 20px #00ff4111; }
-  .glow-green-strong{ box-shadow: 0 0 15px #00ff4166, 0 0 30px #00ff4133, 0 0 50px #00ff4111; }
-  .glow-cyan        { box-shadow: 0 0 10px #00d9ff33, 0 0 20px #00d9ff11; }
-  .text-glow        { text-shadow: 0 0 10px #00ff4188, 0 0 20px #00ff4144; }
-  .text-glow-cyan   { text-shadow: 0 0 10px #00d9ff88, 0 0 20px #00d9ff44; }
+  /* Skill tag */
+  .skill-tag {
+    background: rgba(0, 255, 135, 0.06);
+    color: var(--green);
+    border: 1px solid rgba(0, 255, 135, 0.18);
+    font-size: var(--fs-xs);
+    padding: 3px 10px;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    font-family: 'JetBrains Mono', monospace;
+  }
 
-  /* ── Scanlines overlay ── */
-  .scanlines::after {
-    content: '';
-    position: fixed;
-    inset: 0;
+  /* CTA button — primary (filled green) */
+  .btn-primary {
+    background: var(--green);
+    color: #000;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    padding: 11px 24px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    letter-spacing: 0.06em;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+    line-height: 1.4;
+  }
+  .btn-primary:hover {
+    background: #00e87a;
+    box-shadow: 0 0 20px rgba(0, 255, 135, 0.4);
+  }
+
+  /* CTA button — ghost */
+  .btn-ghost {
+    background: transparent;
+    color: var(--green);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--fs-sm);
+    padding: 10px 24px;
+    border: 1px solid rgba(0, 255, 135, 0.3);
+    border-radius: 6px;
+    cursor: pointer;
+    letter-spacing: 0.06em;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+    line-height: 1.4;
+  }
+  .btn-ghost:hover {
+    border-color: var(--green);
+    background: rgba(0, 255, 135, 0.06);
+  }
+
+  /* Scanlines overlay */
+  .scanlines {
     background: repeating-linear-gradient(
       0deg,
-      transparent, transparent 2px,
-      rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px
+      transparent,
+      transparent 2px,
+      rgba(0, 255, 135, 0.012) 2px,
+      rgba(0, 255, 135, 0.012) 4px
     );
     pointer-events: none;
-    z-index: 9999;
   }
 
-  /* ── Misc ── */
-  .prompt::before { content: '$ '; color: #00ff41; }
-  .glitch { animation: glitch 2s infinite; }
+  /* Cursor blink */
+  .cursor-blink {
+    animation: blink 1s step-end infinite;
+    color: var(--green);
+  }
 
-  .tag {
-    background: #001a00;
-    color: #00ff41;
-    border: 1px solid #00ff4133;
+  /* Fade in up animation */
+  .fade-in-up {
+    animation: fadeInUp 0.6s ease forwards;
+  }
+
+  /* Glow animations */
+  .glow-pulse {
+    animation: glowPulse 2s ease-in-out infinite;
+  }
+
+  /* Section eyebrow */
+  .section-eyebrow {
+    color: var(--green);
+    font-size: var(--fs-sm);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: var(--fs-xs);
-    padding: clamp(1px, 0.15vw, 6px) clamp(6px, 0.6vw, 20px);
-    border-radius: 3px;
-    letter-spacing: 0.05em;
-    white-space: nowrap;
   }
-  .tag-cyan { background: #001a1a; color: #00d9ff; border-color: #00d9ff33; }
 
-  .progress-bar      { height: clamp(3px, 0.3vw, 10px); background: #0a2a0a; border-radius: 2px; overflow: hidden; }
-  .progress-bar-fill { height: 100%; background: linear-gradient(90deg,#00ff41,#00d9ff); border-radius: 2px; box-shadow: 0 0 8px #00ff4188; }
+  /* Section title */
+  .section-title {
+    color: #f0fff4;
+    font-size: var(--fs-2xl);
+    font-weight: 700;
+    line-height: 1.2;
+  }
 }
 
-/* ══════════════════════════════════════════════════════════════
-   RESPONSIVE — small screens (mobile-first overrides)
-   ══════════════════════════════════════════════════════════════ */
+/* ---------- Responsive grid overrides ---------- */
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-grid .terminal-window {
+    max-width: 100%;
+  }
+}
 
-/* 768 px — tablets / large phones */
+@media (max-width: 768px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Mobile overrides ---------- */
 @media (max-width: 768px) {
   :root {
-    --pad-x:        16px;
-    --pad-y:        60px;
+    --pad-x: 20px;
+    --pad-y: 60px;
     --pad-hero-top: 80px;
-    --pad-terminal: 16px 14px;
-    --gap:          16px;
-    --gap-sm:       6px;
-    --gap-md:       10px;
+    --gap: 16px;
+    --fs-2xl: 28px;
+    --fs-xl: 20px;
+    --fs-lg: 16px;
   }
-  .about-grid   { grid-template-columns: 1fr !important; }
-  .contact-grid { grid-template-columns: 1fr !important; }
-  .kali-prompt  { font-size: var(--fs-sm) !important; }
-  .boot-screen  { padding: 40px 20px !important; font-size: var(--fs-sm) !important; }
+
+  .section-outer {
+    padding: var(--pad-y) var(--pad-x);
+  }
 }
 
-/* 480 px — small phones */
 @media (max-width: 480px) {
   :root {
-    --pad-x:        12px;
-    --pad-y:        48px;
+    --pad-x: 16px;
+    --pad-y: 48px;
     --pad-hero-top: 72px;
-    --pad-terminal: 12px 10px;
-    --th-pad:       8px 10px;
-    --dot-sz:       10px;
-    --gap:          12px;
-    --gap-sm:       5px;
-    --gap-md:       8px;
+    --fs-2xl: 24px;
+    --fs-xl: 18px;
+    --fs-hero: clamp(26px, 8vw, 44px);
   }
-  .form-row     { grid-template-columns: 1fr !important; }
-  .hero-ctas    { flex-direction: column !important; }
-  .hero-ctas > *{ width: 100% !important; text-align: center !important; box-sizing: border-box !important; }
-  .hero-socials { flex-wrap: wrap !important; gap: 8px !important; }
-  .neofetch-photo { width: 140px !important; height: 140px !important; }
-  .boot-screen  { padding: 20px 14px !important; font-size: var(--fs-xs) !important; }
 }
 
-/* 360 px — absolute minimum */
 @media (max-width: 360px) {
   :root {
-    --pad-x:        8px;
-    --pad-y:        40px;
-    --pad-hero-top: 68px;
-    --pad-terminal: 10px 8px;
+    --pad-x: 12px;
+    --pad-y: 40px;
+    --fs-hero: clamp(22px, 9vw, 36px);
+    --fs-2xl: 22px;
   }
-  .kali-prompt-full  { display: none !important; }
-  .kali-prompt-short { display: flex !important; }
-}
-
-/* ══════════════════════════════════════════════════════════════
-   LARGE-SCREEN FONT OVERRIDES
-   Because inline `px` styles don't inherit, we explicitly
-   override font sizes inside each section at large breakpoints.
-   ══════════════════════════════════════════════════════════════ */
-
-/* Helper mixin-style rules applied at every large breakpoint */
-/* Each section selector targets the terminal text directly   */
-
-@media (min-width: 1440px) {
-  .hero-section .terminal-header span,
-  .section-outer .terminal-header span,
-  .boot-screen { font-size: var(--fs-sm) !important; }
-
-  /* Kali-style prompts */
-  .kali-prompt span          { font-size: var(--fs-sm) !important; }
-  .hero-terminal-body        { font-size: var(--fs-base) !important; }
-
-  /* Neofetch system-info rows */
-  .about-grid .terminal      { font-size: var(--fs-base) !important; }
-
-  /* Stats */
-  .stats-grid > div > div:first-child { font-size: var(--fs-xl) !important; }
-  .stats-grid > div > div:last-child  { font-size: var(--fs-sm) !important; }
-
-  /* Tags */
-  .tag { font-size: var(--fs-xs) !important; }
-
-  /* Hero name */
-  .hero-name-text { font-size: var(--fs-2xl) !important; }
-}
-
-@media (min-width: 1920px) {
-  .terminal-header span   { font-size: var(--fs-sm) !important; }
-  .hero-terminal-body     { font-size: var(--fs-base) !important; padding: var(--pad-terminal) !important; }
-  .section-outer          { font-size: var(--fs-base) !important; }
-  .neofetch-photo         { width: clamp(200px, 14vw, 400px) !important; height: clamp(200px, 14vw, 400px) !important; }
-  .dot-sz                 { width: var(--dot-sz) !important; height: var(--dot-sz) !important; }
-  .terminal-dot           { width: var(--dot-sz) !important; height: var(--dot-sz) !important; }
-  .tag                    { font-size: var(--fs-xs) !important; padding: clamp(2px, 0.2vw, 8px) clamp(8px, 0.7vw, 24px) !important; }
-  .progress-bar           { height: clamp(4px, 0.3vw, 12px) !important; }
-}
-
-@media (min-width: 2560px) {
-  .hero-terminal-body { font-size: var(--fs-base) !important; padding: var(--pad-terminal) !important; }
-  .terminal-header    { padding: var(--th-pad) !important; }
-  .terminal-dot       { width: var(--dot-sz) !important; height: var(--dot-sz) !important; }
-  .neofetch-photo     { width: clamp(260px, 12vw, 500px) !important; height: clamp(260px, 12vw, 500px) !important; }
-  .tag { font-size: var(--fs-xs) !important; padding: clamp(3px, 0.25vw, 10px) clamp(10px, 0.8vw, 30px) !important; }
-
-  /* Scale inline-styled text in terminals */
-  .section-outer * { line-height: 1.8; }
-}
-
-@media (min-width: 3840px) {
-  .hero-terminal-body { font-size: var(--fs-base) !important; padding: var(--pad-terminal) !important; }
-  .terminal-header    { padding: var(--th-pad) !important; }
-  .terminal-dot       { width: var(--dot-sz) !important; height: var(--dot-sz) !important; }
-  .neofetch-photo     { width: clamp(380px, 10vw, 700px) !important; height: clamp(380px, 10vw, 700px) !important; }
-  .tag { font-size: var(--fs-xs) !important; padding: clamp(4px, 0.3vw, 14px) clamp(14px, 1vw, 42px) !important; }
-  .progress-bar { height: clamp(6px, 0.4vw, 20px) !important; }
-}
-
-@media (min-width: 7680px) {
-  .hero-terminal-body { font-size: var(--fs-base) !important; padding: var(--pad-terminal) !important; }
-  .terminal-header    { padding: var(--th-pad) !important; }
-  .terminal-dot       { width: var(--dot-sz) !important; height: var(--dot-sz) !important; }
-  .neofetch-photo     { width: clamp(600px, 8vw, 1200px) !important; height: clamp(600px, 8vw, 1200px) !important; }
-  .tag { font-size: var(--fs-xs) !important; }
-  .progress-bar { height: clamp(10px, 0.5vw, 32px) !important; }
-  /* Scrollbar wider on 8K */
-  ::-webkit-scrollbar { width: clamp(8px, 0.4vw, 24px) !important; }
-}
-
-@media (min-width: 15000px) {
-  .hero-terminal-body { font-size: var(--fs-base) !important; padding: var(--pad-terminal) !important; }
-  .terminal-header    { padding: var(--th-pad) !important; }
-  .terminal-dot       { width: var(--dot-sz) !important; height: var(--dot-sz) !important; }
-  .neofetch-photo     { width: clamp(1000px, 6vw, 2000px) !important; height: clamp(1000px, 6vw, 2000px) !important; }
-  .tag { font-size: var(--fs-xs) !important; }
-  ::-webkit-scrollbar { width: clamp(16px, 0.5vw, 48px) !important; }
 }

@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { chatFallback, chatKnowledge, profile } from '../data/content';
 
 const WELCOME =
-  "[IKRAM-OS] Portfolio assistant online. Query about skills, projects, experience or contact.";
+  "Hi! 👋 I'm Ikram's portfolio assistant. Ask me about his skills, projects, experience or how to get in touch.";
 
 /** Pick the best canned answer from the knowledge base. */
 function getAnswer(input) {
@@ -42,6 +42,33 @@ export default function ChatWidget() {
     }, 650);
   };
 
+  const fabStyle = {
+    position: 'fixed',
+    bottom: 24,
+    right: 24,
+    zIndex: 50,
+    width: 52,
+    height: 52,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    background: open
+      ? 'rgba(0, 255, 135, 0.15)'
+      : 'rgba(0, 255, 135, 0.1)',
+    border: `1px solid ${open ? 'rgba(0,255,135,0.5)' : 'rgba(0,255,135,0.25)'}`,
+    borderRadius: 8,
+    color: '#00ff87',
+    fontFamily: 'JetBrains Mono, monospace',
+    fontSize: 'var(--fs-md)',
+    fontWeight: 700,
+    cursor: 'pointer',
+    boxShadow: open
+      ? '0 0 20px rgba(0, 255, 135, 0.25)'
+      : '0 0 10px rgba(0, 255, 135, 0.08)',
+    transition: 'all 0.2s',
+    letterSpacing: '0.02em',
+  };
+
   return (
     <>
       {/* Floating button */}
@@ -49,61 +76,56 @@ export default function ChatWidget() {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? 'Close chat' : 'Chat about Ikram'}
-        style={{
-          position: 'fixed',
-          bottom: '24px',
-          right: '24px',
-          zIndex: 50,
-          width: '48px',
-          height: '48px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          background: '#0d0d0d',
-          border: '1px solid #00ff4133',
-          borderRadius: '3px',
-          color: '#00ff41',
-          fontSize: '18px',
-          cursor: 'pointer',
-          fontFamily: 'JetBrains Mono, monospace',
-          boxShadow: '0 0 15px #00ff4111',
-          transition: 'all 0.2s',
-        }}
+        style={fabStyle}
         onMouseEnter={(e) => {
-          e.currentTarget.style.borderColor = '#00ff41';
-          e.currentTarget.style.boxShadow = '0 0 20px #00ff4133';
+          e.currentTarget.style.boxShadow = '0 0 24px rgba(0,255,135,0.35)';
+          e.currentTarget.style.borderColor = 'rgba(0,255,135,0.6)';
         }}
         onMouseLeave={(e) => {
-          e.currentTarget.style.borderColor = '#00ff4133';
-          e.currentTarget.style.boxShadow = '0 0 15px #00ff4111';
+          e.currentTarget.style.boxShadow = open
+            ? '0 0 20px rgba(0,255,135,0.25)'
+            : '0 0 10px rgba(0,255,135,0.08)';
+          e.currentTarget.style.borderColor = open
+            ? 'rgba(0,255,135,0.5)'
+            : 'rgba(0,255,135,0.25)';
         }}
       >
-        {open ? '✕' : '>_'}
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span
+            key={open ? 'close' : 'chat'}
+            initial={{ opacity: 0, rotate: -20, scale: 0.7 }}
+            animate={{ opacity: 1, rotate: 0, scale: 1 }}
+            exit={{ opacity: 0, rotate: 20, scale: 0.7 }}
+            transition={{ duration: 0.15 }}
+            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+          >
+            {open ? '✕' : '>_'}
+          </motion.span>
+        </AnimatePresence>
       </button>
 
       {/* Chat panel */}
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.96 }}
+            initial={{ opacity: 0, y: 16, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.96 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, y: 16, scale: 0.97 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             style={{
               position: 'fixed',
-              bottom: '84px',
-              right: '24px',
+              bottom: 86,
+              right: 24,
               zIndex: 50,
-              width: '360px',
-              maxWidth: 'calc(100vw - 48px)',
-              height: '460px',
+              width: 'min(360px, calc(100vw - 48px))',
+              height: 440,
               display: 'flex',
               flexDirection: 'column',
-              background: '#0d0d0d',
-              border: '1px solid #00ff4133',
-              borderRadius: '6px',
               overflow: 'hidden',
-              boxShadow: '0 0 30px #00ff4111, 0 20px 60px rgba(0,0,0,0.6)',
+              borderRadius: 10,
+              background: '#060a08',
+              border: '1px solid rgba(0, 255, 135, 0.18)',
+              boxShadow: '0 20px 60px rgba(0, 0, 0, 0.6), 0 0 30px rgba(0, 255, 135, 0.06)',
             }}
           >
             {/* Header */}
@@ -111,45 +133,48 @@ export default function ChatWidget() {
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '8px',
-                background: '#111111',
-                borderBottom: '1px solid #0a2a0a',
-                padding: '10px 14px',
+                gap: 10,
+                borderBottom: '1px solid rgba(0, 255, 135, 0.1)',
+                background: '#0a110e',
+                padding: '12px 16px',
+                flexShrink: 0,
               }}
             >
-              <span className="terminal-dot terminal-dot-red" />
-              <span className="terminal-dot terminal-dot-yellow" />
-              <span className="terminal-dot terminal-dot-green" />
+              {/* Terminal dots */}
+              <span className="dot dot-r" style={{ width: 10, height: 10 }} />
+              <span className="dot dot-y" style={{ width: 10, height: 10 }} />
+              <span className="dot dot-g" style={{ width: 10, height: 10 }} />
               <span
                 style={{
-                  marginLeft: '8px',
-                  color: '#3d7d3d',
-                  fontSize: '11px',
+                  marginLeft: 8,
+                  color: '#3a5a42',
+                  fontSize: 'var(--fs-xs)',
                   fontFamily: 'JetBrains Mono, monospace',
                   flex: 1,
                 }}
               >
-                portfolio-assistant.sh
+                {profile.firstName}@assistant:~
               </span>
-              {/* Status dot */}
-              <span
+              <div
                 style={{
-                  width: '6px',
-                  height: '6px',
-                  borderRadius: '50%',
-                  background: '#00ff41',
-                  boxShadow: '0 0 6px #00ff41',
-                }}
-              />
-              <span
-                style={{
-                  color: '#00ff41',
-                  fontSize: '10px',
-                  fontFamily: 'JetBrains Mono, monospace',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 6,
                 }}
               >
-                ONLINE
-              </span>
+                <span
+                  style={{
+                    width: 6,
+                    height: 6,
+                    borderRadius: '50%',
+                    background: '#00ff87',
+                    boxShadow: '0 0 6px #00ff87',
+                  }}
+                />
+                <span style={{ color: '#00ff87', fontSize: 9, fontFamily: 'JetBrains Mono, monospace' }}>
+                  ONLINE
+                </span>
+              </div>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
@@ -157,15 +182,15 @@ export default function ChatWidget() {
                 style={{
                   background: 'none',
                   border: 'none',
-                  color: '#3d7d3d',
+                  color: '#3a5a42',
                   cursor: 'pointer',
-                  fontSize: '14px',
-                  fontFamily: 'monospace',
-                  padding: '0 4px',
+                  fontSize: 14,
+                  lineHeight: 1,
+                  padding: '0 0 0 8px',
                   transition: 'color 0.2s',
                 }}
-                onMouseEnter={(e) => (e.target.style.color = '#ff0040')}
-                onMouseLeave={(e) => (e.target.style.color = '#3d7d3d')}
+                onMouseEnter={(e) => { e.currentTarget.style.color = '#ff4757'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.color = '#3a5a42'; }}
               >
                 ✕
               </button>
@@ -176,12 +201,10 @@ export default function ChatWidget() {
               style={{
                 flex: 1,
                 overflowY: 'auto',
-                padding: '14px',
+                padding: '16px',
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '10px',
-                scrollbarWidth: 'thin',
-                scrollbarColor: '#00ff4133 transparent',
+                gap: 10,
               }}
             >
               {messages.map((m, i) => (
@@ -195,34 +218,37 @@ export default function ChatWidget() {
                   <div
                     style={{
                       maxWidth: '85%',
-                      fontFamily: 'JetBrains Mono, monospace',
-                      fontSize: '11px',
-                      lineHeight: '1.6',
                       padding: '8px 12px',
-                      borderRadius: '3px',
+                      borderRadius: 6,
+                      fontSize: 'var(--fs-sm)',
+                      lineHeight: 1.55,
+                      fontFamily: 'JetBrains Mono, monospace',
                       ...(m.role === 'user'
                         ? {
-                            background: '#001a1a',
-                            border: '1px solid #00d9ff33',
-                            color: '#00d9ff',
+                            background: 'rgba(0, 255, 135, 0.12)',
+                            color: '#f0fff4',
+                            border: '1px solid rgba(0, 255, 135, 0.2)',
+                            borderBottomRightRadius: 2,
                           }
                         : {
-                            background: '#001a00',
-                            border: '1px solid #00ff4133',
-                            color: '#7fff7f',
+                            background: 'rgba(0, 0, 0, 0.3)',
+                            color: '#8aab90',
+                            border: '1px solid rgba(0, 255, 135, 0.08)',
+                            borderBottomLeftRadius: 2,
                           }),
                     }}
                   >
-                    {m.role === 'bot' && (
-                      <span style={{ color: '#00ff41', marginRight: '6px' }}>
-                        [IKRAM-OS]
-                      </span>
-                    )}
-                    {m.role === 'user' && (
-                      <span style={{ color: '#00d9ff', marginRight: '6px' }}>
-                        [you]
-                      </span>
-                    )}
+                    <span
+                      style={{
+                        color: m.role === 'user' ? '#00ff87' : '#3a5a42',
+                        fontSize: 9,
+                        display: 'block',
+                        marginBottom: 2,
+                        letterSpacing: '0.08em',
+                      }}
+                    >
+                      {m.role === 'user' ? '[you]' : '[AI]'}
+                    </span>
                     {m.text}
                   </div>
                 </div>
@@ -232,20 +258,30 @@ export default function ChatWidget() {
                 <div style={{ display: 'flex', justifyContent: 'flex-start' }}>
                   <div
                     style={{
-                      background: '#001a00',
-                      border: '1px solid #00ff4133',
-                      borderRadius: '3px',
-                      padding: '8px 12px',
-                      fontFamily: 'JetBrains Mono, monospace',
-                      fontSize: '11px',
-                      color: '#00ff41',
+                      padding: '8px 14px',
+                      borderRadius: 6,
+                      borderBottomLeftRadius: 2,
+                      background: 'rgba(0, 0, 0, 0.3)',
+                      border: '1px solid rgba(0, 255, 135, 0.08)',
+                      display: 'flex',
+                      gap: 4,
+                      alignItems: 'center',
                     }}
                   >
-                    [IKRAM-OS] processing
-                    <span style={{ animation: 'blink 1s step-end infinite' }}>
-                      {' '}
-                      ▮
-                    </span>
+                    {[0, 1, 2].map((d) => (
+                      <span
+                        key={d}
+                        style={{
+                          width: 5,
+                          height: 5,
+                          borderRadius: '50%',
+                          background: '#00ff87',
+                          opacity: 0.5,
+                          animation: 'blink 1s step-end infinite',
+                          animationDelay: `${d * 0.2}s`,
+                        }}
+                      />
+                    ))}
                   </div>
                 </div>
               )}
@@ -256,64 +292,60 @@ export default function ChatWidget() {
             <form
               onSubmit={handleSubmit}
               style={{
-                borderTop: '1px solid #0a2a0a',
-                padding: '10px 14px',
+                borderTop: '1px solid rgba(0, 255, 135, 0.1)',
+                background: '#0a110e',
+                padding: '10px 12px',
                 display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                background: '#080808',
+                gap: 8,
+                flexShrink: 0,
               }}
             >
-              <span
-                style={{
-                  color: '#00ff41',
-                  fontFamily: 'JetBrains Mono, monospace',
-                  fontSize: '12px',
-                  flexShrink: 0,
-                }}
-              >
-                $
+              <span style={{ color: '#00ff87', fontSize: 'var(--fs-sm)', alignSelf: 'center', flexShrink: 0 }}>
+                {'>'}
               </span>
               <input
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="ask me anything..."
+                placeholder="Ask me anything…"
                 style={{
                   flex: 1,
+                  minWidth: 0,
                   background: 'transparent',
                   border: 'none',
                   outline: 'none',
-                  color: '#7fff7f',
+                  color: '#f0fff4',
                   fontFamily: 'JetBrains Mono, monospace',
-                  fontSize: '12px',
-                  minWidth: 0,
+                  fontSize: 'var(--fs-sm)',
                 }}
               />
               <button
                 type="submit"
                 aria-label="Send message"
                 style={{
-                  background: 'none',
-                  border: '1px solid #00ff4133',
-                  color: '#00ff41',
-                  fontFamily: 'JetBrains Mono, monospace',
-                  fontSize: '11px',
-                  padding: '4px 10px',
-                  borderRadius: '3px',
+                  background: 'rgba(0, 255, 135, 0.1)',
+                  border: '1px solid rgba(0, 255, 135, 0.2)',
+                  color: '#00ff87',
+                  borderRadius: 4,
+                  width: 32,
+                  height: 28,
                   cursor: 'pointer',
-                  transition: 'all 0.2s',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontSize: 12,
                   flexShrink: 0,
+                  transition: 'all 0.2s',
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.background = '#001a00';
-                  e.currentTarget.style.boxShadow = '0 0 8px #00ff4133';
+                  e.currentTarget.style.background = 'rgba(0,255,135,0.2)';
+                  e.currentTarget.style.borderColor = '#00ff87';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.background = 'none';
-                  e.currentTarget.style.boxShadow = 'none';
+                  e.currentTarget.style.background = 'rgba(0,255,135,0.1)';
+                  e.currentTarget.style.borderColor = 'rgba(0,255,135,0.2)';
                 }}
               >
-                SEND
+                ↵
               </button>
             </form>
           </motion.div>

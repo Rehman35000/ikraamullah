@@ -1,314 +1,266 @@
 import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
 import { profile, socials } from '../data/content';
 
-export default function Hero() {
+const ROLES = [
+  'Full-Stack Developer',
+  'AI Engineer',
+  'AI Automation Expert',
+  'Cybersecurity Explorer',
+];
+
+const TERMINAL_LINES = [
+  { prompt: '$ whoami', output: 'Ikram Ullah — Full Stack AI Developer' },
+  { prompt: '$ cat location.txt', output: 'Islamabad, Pakistan' },
+  { prompt: '$ node --version', output: 'v19.x.x (Full-Stack)' },
+  { prompt: '$ python3 -c "print(\'AI + Automation\')"', output: 'AI + Automation' },
+  { prompt: '$ nmap --expertise', output: 'Full-Stack | AI | Cybersecurity' },
+  { prompt: '$ uptime', output: '3+ years | 25+ projects | 10+ clients' },
+];
+
+function useTypewriter(roles) {
+  const [roleIdx, setRoleIdx] = useState(0);
+  const [displayed, setDisplayed] = useState('');
+  const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    const current = roles[roleIdx];
+    let timeout;
+
+    if (!deleting && displayed.length < current.length) {
+      timeout = setTimeout(() => setDisplayed(current.slice(0, displayed.length + 1)), 60);
+    } else if (!deleting && displayed.length === current.length) {
+      timeout = setTimeout(() => setDeleting(true), 1800);
+    } else if (deleting && displayed.length > 0) {
+      timeout = setTimeout(() => setDisplayed(current.slice(0, displayed.length - 1)), 35);
+    } else if (deleting && displayed.length === 0) {
+      timeout = setTimeout(() => {
+        setDeleting(false);
+        setRoleIdx((i) => (i + 1) % roles.length);
+      }, 0);
+    }
+
+    return () => clearTimeout(timeout);
+  }, [displayed, deleting, roleIdx, roles]);
+
+  return displayed;
+}
+
+function TerminalWindow() {
   const [phase, setPhase] = useState(0);
 
   useEffect(() => {
-    const timers = [
-      setTimeout(() => setPhase(1), 400),
-      setTimeout(() => setPhase(2), 1200),
-      setTimeout(() => setPhase(3), 2000),
-      setTimeout(() => setPhase(4), 2800),
-      setTimeout(() => setPhase(5), 3400),
-    ];
-    return () => timers.forEach(clearTimeout);
-  }, []);
+    if (phase >= TERMINAL_LINES.length) return;
+    const t = setTimeout(() => setPhase((p) => p + 1), 500 + phase * 200);
+    return () => clearTimeout(t);
+  }, [phase]);
 
   return (
-    <section
-      id="home"
-      className="hero-section"
-      style={{ width: '100%' }}
-    >
-      <div style={{ width: '100%' }}>
-        {/* Terminal window */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="terminal"
-          style={{ maxWidth: 'var(--mw-hero)', width: '100%', minWidth: 0 }}
-        >
-          {/* Terminal header */}
-          <div className="terminal-header">
-            <span className="terminal-dot terminal-dot-red" />
-            <span className="terminal-dot terminal-dot-yellow" />
-            <span className="terminal-dot terminal-dot-green" />
+    <div className="terminal-window" style={{ maxWidth: 480, width: '100%' }}>
+      <div className="terminal-bar">
+        <span className="dot dot-r" />
+        <span className="dot dot-y" />
+        <span className="dot dot-g" />
+        <span style={{ marginLeft: 12, color: '#3a5a42', fontSize: 'var(--fs-sm)' }}>
+          ikram@dev:~ $
+        </span>
+      </div>
+      <div
+        style={{
+          padding: '20px 24px',
+          fontFamily: 'JetBrains Mono, monospace',
+          fontSize: 'var(--fs-sm)',
+          lineHeight: 2.0,
+          minHeight: 240,
+        }}
+      >
+        {TERMINAL_LINES.slice(0, phase).map((line, i) => (
+          <div key={i}>
+            <span style={{ color: '#00ff87' }}>{line.prompt}</span>
+            <br />
+            <span style={{ color: '#8aab90' }}>{line.output}</span>
+          </div>
+        ))}
+        {phase <= TERMINAL_LINES.length && (
+          <span style={{ color: '#00ff87' }}>
+            {'$ '}
             <span
               style={{
-                marginLeft: '12px',
-                color: '#3d7d3d',
-                fontSize: '12px',
-                fontFamily: 'JetBrains Mono, monospace',
+                display: 'inline-block',
+                width: 8,
+                height: 14,
+                background: '#00ff87',
+                verticalAlign: 'text-bottom',
+                animation: 'blink 1s step-end infinite',
+              }}
+            />
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default function Hero() {
+  const currentRole = useTypewriter(ROLES);
+
+  return (
+    <section id="home">
+      <div className="hero-section">
+        <div className="hero-grid" style={{ width: '100%' }}>
+          {/* Left column — content */}
+          <div>
+            {/* Status badge */}
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 8,
+                background: 'rgba(0, 255, 135, 0.07)',
+                border: '1px solid rgba(0, 255, 135, 0.2)',
+                borderRadius: 20,
+                padding: '5px 14px',
+                marginBottom: 24,
               }}
             >
-              root@ikram: ~/portfolio
-            </span>
-          </div>
-
-          {/* Terminal body */}
-          <div className="hero-terminal-body" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
-            {/* Command 1 */}
-            <div className="kali-prompt kali-prompt-full" style={{ display: 'flex', gap: '10px', marginBottom: '8px' }}>
-              <span style={{ color: '#00ff41' }}>┌──(root㉿ikram)-[~]</span>
-            </div>
-            <div className="kali-prompt-short" style={{ display: 'none', gap: '10px', marginBottom: '8px' }}>
-              <span style={{ color: '#00ff41' }}>┌─[~]</span>
-            </div>
-            <div style={{ display: 'flex', gap: '10px', marginBottom: '20px' }}>
-              <span style={{ color: '#00ff41' }}>└─$</span>
-              <span style={{ color: '#7fff7f' }}>whoami</span>
-            </div>
-
-            {phase >= 1 && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.3 }}
-                style={{ marginBottom: '24px' }}
+              <span
+                style={{
+                  width: 7,
+                  height: 7,
+                  borderRadius: '50%',
+                  background: '#00ff87',
+                  boxShadow: '0 0 8px #00ff87',
+                  animation: 'glowPulse 2s infinite',
+                  flexShrink: 0,
+                }}
+              />
+              <span
+                style={{
+                  color: '#00ff87',
+                  fontSize: 'var(--fs-sm)',
+                  letterSpacing: '0.08em',
+                  fontFamily: 'JetBrains Mono, monospace',
+                }}
               >
-                {/* Name */}
-                <div style={{ marginBottom: '4px' }}>
-                  <span
-                    style={{
-                      color: '#00ff41',
-                      fontSize: 'clamp(28px, 5vw, 48px)',
-                      fontWeight: 'bold',
-                      letterSpacing: '-0.02em',
-                      textShadow: '0 0 20px #00ff4188, 0 0 40px #00ff4144',
-                    }}
-                  >
-                    {profile.firstName}{' '}
-                    <span
-                      style={{
-                        color: '#00d9ff',
-                        textShadow: '0 0 20px #00d9ff88',
-                      }}
-                    >
-                      {profile.lastName}
-                    </span>
+                AVAILABLE FOR HIRE
+              </span>
+            </div>
+
+            {/* Name */}
+            <h1
+              style={{
+                fontSize: 'var(--fs-hero)',
+                fontWeight: 800,
+                color: '#f0fff4',
+                lineHeight: 1.1,
+                marginBottom: 12,
+                letterSpacing: '-0.02em',
+              }}
+            >
+              {profile.firstName}
+              <br />
+              <span style={{ color: '#00ff87' }}>{profile.lastName}</span>
+            </h1>
+
+            {/* Animated role line */}
+            <div
+              style={{
+                fontFamily: 'JetBrains Mono, monospace',
+                fontSize: 'var(--fs-md)',
+                color: '#8aab90',
+                marginBottom: 20,
+                minHeight: '1.6em',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 4,
+              }}
+            >
+              <span style={{ color: '#00ff87' }}>{'> '}</span>
+              <span style={{ color: '#f0fff4' }}>{currentRole}</span>
+              <span
+                style={{
+                  display: 'inline-block',
+                  width: 2,
+                  height: '1em',
+                  background: '#00ff87',
+                  marginLeft: 2,
+                  animation: 'blink 1s step-end infinite',
+                  verticalAlign: 'middle',
+                }}
+              />
+            </div>
+
+            {/* Bio */}
+            <p
+              style={{
+                color: '#8aab90',
+                fontSize: 'var(--fs-md)',
+                lineHeight: 1.75,
+                maxWidth: 480,
+                marginBottom: 32,
+              }}
+            >
+              {profile.bioSegments.map((seg, i) =>
+                seg.highlight ? (
+                  <span key={i} style={{ color: '#00d9ff' }}>
+                    {seg.text}
                   </span>
-                </div>
-                <div style={{ color: '#00cc33', fontSize: '14px', marginBottom: '8px' }}>
-                  # {profile.title}
-                </div>
-                <div style={{ color: '#3d7d3d', fontSize: '12px', wordBreak: 'break-word' }}>
-                  <span style={{ color: '#00ff4166' }}>@</span> {profile.location}
-                  <span style={{ color: '#00ff4133', margin: '0 8px' }}>|</span>
-                  <span style={{ color: '#00ff4166' }}>✉</span>{' '}
-                  <span style={{ wordBreak: 'break-all' }}>{profile.email}</span>
-                </div>
-              </motion.div>
-            )}
+                ) : (
+                  <span key={i}>{seg.text}</span>
+                ),
+              )}
+            </p>
 
-            {phase >= 2 && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.3 }}
-              >
-                <div style={{ display: 'flex', gap: '10px', marginBottom: '8px' }}>
-                  <span style={{ color: '#00ff41' }}>└─$</span>
-                  <span style={{ color: '#7fff7f' }}>cat bio.txt</span>
-                </div>
-                <div
+            {/* CTA buttons */}
+            <div
+              style={{
+                display: 'flex',
+                gap: 12,
+                flexWrap: 'wrap',
+                marginBottom: 36,
+                alignItems: 'center',
+              }}
+            >
+              <a href="#projects" className="btn-primary">
+                View Projects
+              </a>
+              <a href={profile.resume} className="btn-ghost" target="_blank" rel="noreferrer">
+                Download CV
+              </a>
+              <a href="#contact" className="btn-ghost">
+                Get in Touch
+              </a>
+            </div>
+
+            {/* Social links */}
+            <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap' }}>
+              {socials.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target={s.href.startsWith('http') ? '_blank' : undefined}
+                  rel="noreferrer"
                   style={{
-                    color: '#7fff7f',
-                    fontSize: '13px',
-                    lineHeight: '1.7',
-                    marginBottom: '20px',
-                    paddingLeft: '16px',
-                    borderLeft: '2px solid #0a2a0a',
+                    color: '#3a5a42',
+                    fontSize: 'var(--fs-sm)',
+                    textDecoration: 'none',
+                    fontFamily: 'JetBrains Mono, monospace',
+                    transition: 'color 0.2s',
+                    letterSpacing: '0.04em',
                   }}
+                  onMouseEnter={(e) => { e.currentTarget.style.color = '#00ff87'; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.color = '#3a5a42'; }}
                 >
-                  {profile.bioSegments.map((seg, i) => (
-                    <span key={i} style={{ color: seg.highlight ? '#00d9ff' : '#7fff7f' }}>
-                      {seg.text}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            )}
-
-            {phase >= 3 && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.3 }}
-              >
-                <div style={{ display: 'flex', gap: '10px', marginBottom: '8px' }}>
-                  <span style={{ color: '#00ff41' }}>└─$</span>
-                  <span style={{ color: '#7fff7f' }}>echo $STATUS</span>
-                </div>
-                <div style={{ marginBottom: '20px', paddingLeft: '4px' }}>
-                  <span
-                    style={{
-                      display: 'inline-block',
-                      background: '#001a00',
-                      border: '1px solid #00ff4133',
-                      color: '#00ff41',
-                      fontSize: '11px',
-                      padding: '4px 12px',
-                      borderRadius: '3px',
-                      letterSpacing: '0.08em',
-                    }}
-                  >
-                    <span style={{ color: '#00ff41', marginRight: '8px' }}>●</span>
-                    {profile.badge}
-                  </span>
-                </div>
-              </motion.div>
-            )}
-
-            {phase >= 4 && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.3 }}
-              >
-                <div style={{ display: 'flex', gap: '10px', marginBottom: '8px' }}>
-                  <span style={{ color: '#00ff41' }}>└─$</span>
-                  <span style={{ color: '#7fff7f' }}>ls commands/</span>
-                </div>
-                <div
-                  className="hero-ctas"
-                  style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginBottom: '20px' }}
-                >
-                  <a
-                    href="#projects"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
-                    }}
-                    style={{
-                      background: '#00ff41',
-                      color: '#000000',
-                      fontFamily: 'JetBrains Mono, monospace',
-                      fontSize: '13px',
-                      padding: '8px 20px',
-                      borderRadius: '3px',
-                      textDecoration: 'none',
-                      fontWeight: 'bold',
-                      letterSpacing: '0.05em',
-                      boxShadow: '0 0 15px #00ff4166',
-                      transition: 'all 0.2s',
-                    }}
-                    onMouseEnter={(e) =>
-                      (e.target.style.boxShadow = '0 0 25px #00ff41, 0 0 50px #00ff4166')
-                    }
-                    onMouseLeave={(e) => (e.target.style.boxShadow = '0 0 15px #00ff4166')}
-                  >
-                    ./view_projects
-                  </a>
-                  <a
-                    href={profile.resume}
-                    target="_blank"
-                    rel="noreferrer"
-                    style={{
-                      background: 'transparent',
-                      color: '#00ff41',
-                      fontFamily: 'JetBrains Mono, monospace',
-                      fontSize: '13px',
-                      padding: '8px 20px',
-                      borderRadius: '3px',
-                      textDecoration: 'none',
-                      border: '1px solid #00ff4133',
-                      letterSpacing: '0.05em',
-                      transition: 'all 0.2s',
-                    }}
-                    onMouseEnter={(e) => {
-                      e.target.style.borderColor = '#00ff41';
-                      e.target.style.boxShadow = '0 0 10px #00ff4133';
-                    }}
-                    onMouseLeave={(e) => {
-                      e.target.style.borderColor = '#00ff4133';
-                      e.target.style.boxShadow = 'none';
-                    }}
-                  >
-                    ./download_cv
-                  </a>
-                  <a
-                    href="#contact"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-                    }}
-                    style={{
-                      background: 'transparent',
-                      color: '#00d9ff',
-                      fontFamily: 'JetBrains Mono, monospace',
-                      fontSize: '13px',
-                      padding: '8px 20px',
-                      borderRadius: '3px',
-                      textDecoration: 'none',
-                      border: '1px solid #00d9ff33',
-                      letterSpacing: '0.05em',
-                      transition: 'all 0.2s',
-                    }}
-                    onMouseEnter={(e) => {
-                      e.target.style.borderColor = '#00d9ff';
-                      e.target.style.boxShadow = '0 0 10px #00d9ff33';
-                    }}
-                    onMouseLeave={(e) => {
-                      e.target.style.borderColor = '#00d9ff33';
-                      e.target.style.boxShadow = 'none';
-                    }}
-                  >
-                    ./contact
-                  </a>
-                </div>
-              </motion.div>
-            )}
-
-            {phase >= 5 && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.3 }}
-              >
-                <div style={{ display: 'flex', gap: '10px', marginBottom: '8px' }}>
-                  <span style={{ color: '#00ff41' }}>└─$</span>
-                  <span style={{ color: '#7fff7f' }}>social --list</span>
-                </div>
-                <div className="hero-socials" style={{ display: 'flex', gap: '16px', marginBottom: '16px' }}>
-                  {socials.map((s) => (
-                    <a
-                      key={s.label}
-                      href={s.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      style={{
-                        color: '#3d7d3d',
-                        fontSize: '12px',
-                        textDecoration: 'none',
-                        fontFamily: 'JetBrains Mono, monospace',
-                        transition: 'color 0.2s',
-                      }}
-                      onMouseEnter={(e) => (e.target.style.color = '#00ff41')}
-                      onMouseLeave={(e) => (e.target.style.color = '#3d7d3d')}
-                    >
-                      [{s.label}]
-                    </a>
-                  ))}
-                </div>
-                {/* Blinking prompt */}
-                <div style={{ display: 'flex', gap: '10px' }}>
-                  <span style={{ color: '#00ff41' }}>└─$</span>
-                  <span
-                    style={{
-                      color: '#00ff41',
-                      animation: 'blink 1s step-end infinite',
-                    }}
-                  >
-                    ▮
-                  </span>
-                </div>
-              </motion.div>
-            )}
+                  [{s.label}]
+                </a>
+              ))}
+            </div>
           </div>
-        </motion.div>
+
+          {/* Right column — terminal */}
+          <div style={{ display: 'flex', justifyContent: 'center' }}>
+            <TerminalWindow />
+          </div>
+        </div>
       </div>
     </section>
   );

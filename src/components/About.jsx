@@ -1,244 +1,164 @@
-import { motion } from 'framer-motion';
-import { profile, stats, aboutStory, socials } from '../data/content';
-
-const sysInfo = [
-  ['OS', 'IKRAM-OS v2.6 (Kali-flavored)'],
-  ['Kernel', 'React 19.x + Vite 8.x'],
-  ['Shell', 'TypeScript/JSX'],
-  ['Resolution', 'Full-Stack × Infinite'],
-  ['DE', 'AI Automation'],
-  ['WM', 'Framer Motion'],
-  ['Terminal', 'JetBrains Mono'],
-  ['CPU', 'Human Brain @ Max GHz'],
-  ['Memory', '3+ Years Experience'],
-  ['Disk', '25+ Projects Built'],
-  ['GPU', '15+ Technologies'],
-  ['Network', 'Islamabad, Pakistan'],
-];
+import { Reveal, Section } from './Section';
+import { aboutStory, profile, stats } from '../data/content';
 
 export default function About() {
   return (
-    <section
-      id="about"
-      className="section-outer"
-    >
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-      >
-        <div style={{ marginBottom: '40px', fontFamily: 'JetBrains Mono, monospace' }}>
-          <div style={{ color: '#3d7d3d', fontSize: '12px', marginBottom: '4px' }}>
-            ┌──(root㉿ikram)-[~/about]
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <span style={{ color: '#00ff41' }}>└─$</span>
-            <span style={{ color: '#7fff7f', fontSize: '14px' }}>neofetch --verbose</span>
-          </div>
-        </div>
-
-        <div className="terminal">
-          <div className="terminal-header">
-            <span className="terminal-dot terminal-dot-red" />
-            <span className="terminal-dot terminal-dot-yellow" />
-            <span className="terminal-dot terminal-dot-green" />
-            <span
+    <Section id="about">
+      <div className="about-grid">
+        {/* Left: photo + system info */}
+        <Reveal>
+          <div style={{ position: 'relative', maxWidth: 320, margin: '0 auto' }}>
+            {/* Photo with gradient border */}
+            <div
               style={{
-                marginLeft: '12px',
-                color: '#3d7d3d',
-                fontSize: '12px',
+                position: 'relative',
+                padding: 3,
+                background: 'linear-gradient(135deg, rgba(0,255,135,0.4), rgba(0,217,255,0.4))',
+                borderRadius: 12,
+              }}
+            >
+              <img
+                src={profile.photo}
+                alt={profile.name}
+                loading="lazy"
+                style={{
+                  width: '100%',
+                  borderRadius: 10,
+                  display: 'block',
+                  filter: 'saturate(0.7) brightness(0.95)',
+                }}
+              />
+            </div>
+            {/* System info card */}
+            <div
+              className="glass"
+              style={{
+                marginTop: 12,
+                padding: '12px 16px',
+                fontSize: 'var(--fs-xs)',
                 fontFamily: 'JetBrains Mono, monospace',
               }}
             >
-              neofetch
-            </span>
-          </div>
-          <div style={{ padding: 'var(--pad-terminal)' }}>
-            <div
-              className="about-grid"
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'minmax(0, 240px) 1fr',
-                gap: '32px',
-              }}
-            >
-              {/* Left: Profile */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                <div
-                  className="neofetch-photo"
-                  style={{
-                    width: '200px',
-                    height: '200px',
-                    maxWidth: '100%',
-                    border: '2px solid #00ff4133',
-                    boxShadow: '0 0 20px #00ff4111',
-                    borderRadius: '4px',
-                    overflow: 'hidden',
-                    background: '#0a0a0a',
-                  }}
-                >
-                  <img
-                    src={profile.photo}
-                    alt={profile.name}
-                    style={{
-                      width: '100%',
-                      height: '100%',
-                      objectFit: 'cover',
-                      filter: 'saturate(0.5)',
-                    }}
-                  />
-                </div>
-                {/* Color blocks (neofetch style) */}
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2px' }}>
-                  {[
-                    '#000000',
-                    '#003300',
-                    '#006600',
-                    '#00cc33',
-                    '#00ff41',
-                    '#00d9ff',
-                    '#0066ff',
-                    '#ffffff',
-                  ].map((c) => (
-                    <div
-                      key={c}
-                      style={{
-                        width: '22px',
-                        height: '22px',
-                        background: c,
-                        borderRadius: '2px',
-                      }}
-                    />
-                  ))}
-                </div>
+              <div style={{ color: '#00ff87' }}>root@ikram ~ $</div>
+              <div style={{ color: '#8aab90', marginTop: 4 }}>
+                status:{' '}
+                <span style={{ color: '#00ff87' }}>available</span>
               </div>
-
-              {/* Right: System info */}
-              <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '13px' }}>
-                <div
-                  style={{
-                    color: '#00ff41',
-                    fontSize: '16px',
-                    fontWeight: 'bold',
-                    marginBottom: '4px',
-                    textShadow: '0 0 10px #00ff4166',
-                  }}
-                >
-                  root@ikram
-                </div>
-                <div style={{ color: '#3d7d3d', marginBottom: '12px' }}>
-                  {'─'.repeat(20)}
-                </div>
-
-                {sysInfo.map(([key, val]) => (
-                  <div
-                    key={key}
-                    style={{ display: 'flex', gap: '8px', marginBottom: '4px' }}
-                  >
-                    <span
-                      style={{ color: '#00ff41', minWidth: '90px', textAlign: 'right' }}
-                    >
-                      {key}:
-                    </span>
-                    <span style={{ color: '#7fff7f' }}>{val}</span>
-                  </div>
-                ))}
-
-                <div style={{ color: '#3d7d3d', margin: '12px 0' }}>
-                  {'─'.repeat(20)}
-                </div>
-
-                {/* Stats */}
-                <div
-                  className="stats-grid"
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(2, 1fr)',
-                    gap: '8px',
-                    marginBottom: '16px',
-                  }}
-                >
-                  {stats.map((stat) => (
-                    <div
-                      key={stat.label}
-                      style={{
-                        background: '#080808',
-                        border: '1px solid #0a2a0a',
-                        borderRadius: '4px',
-                        padding: '10px 14px',
-                      }}
-                    >
-                      <div
-                        style={{
-                          color: '#00ff41',
-                          fontSize: '20px',
-                          fontWeight: 'bold',
-                          textShadow: '0 0 10px #00ff4166',
-                        }}
-                      >
-                        {stat.value}
-                      </div>
-                      <div style={{ color: '#3d7d3d', fontSize: '11px' }}>
-                        {stat.label}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Bio */}
-                {aboutStory.map((para, i) => (
-                  <div
-                    key={i}
-                    style={{
-                      color: '#7fff7f',
-                      fontSize: '12px',
-                      lineHeight: '1.7',
-                      marginBottom: '10px',
-                      paddingLeft: '8px',
-                      borderLeft: '2px solid #0a2a0a',
-                    }}
-                  >
-                    {para}
-                  </div>
-                ))}
-
-                {/* CV download */}
-                <a
-                  href={profile.resume}
-                  target="_blank"
-                  rel="noreferrer"
-                  style={{
-                    display: 'inline-block',
-                    marginTop: '12px',
-                    background: 'transparent',
-                    color: '#00ff41',
-                    fontFamily: 'JetBrains Mono, monospace',
-                    fontSize: '12px',
-                    padding: '8px 16px',
-                    border: '1px solid #00ff4133',
-                    borderRadius: '3px',
-                    textDecoration: 'none',
-                    transition: 'all 0.2s',
-                    letterSpacing: '0.05em',
-                  }}
-                  onMouseEnter={(e) => {
-                    e.target.style.background = '#001a00';
-                    e.target.style.boxShadow = '0 0 10px #00ff4133';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.target.style.background = 'transparent';
-                    e.target.style.boxShadow = 'none';
-                  }}
-                >
-                  ./download_cv.sh
-                </a>
+              <div style={{ color: '#8aab90' }}>
+                location:{' '}
+                <span style={{ color: '#00d9ff' }}>{profile.location}</span>
+              </div>
+              <div style={{ color: '#8aab90' }}>
+                edu:{' '}
+                <span style={{ color: '#f0fff4', fontSize: 10 }}>Air Uni, CS</span>
+              </div>
+              <div style={{ color: '#8aab90' }}>
+                exp:{' '}
+                <span style={{ color: '#00ff87' }}>3+ years</span>
               </div>
             </div>
           </div>
-        </div>
-      </motion.div>
+        </Reveal>
 
-    </section>
+        {/* Right: bio + stats */}
+        <Reveal delay={0.1}>
+          <div>
+            {/* Eyebrow + title */}
+            <div
+              style={{
+                color: '#00ff87',
+                fontSize: 'var(--fs-sm)',
+                letterSpacing: '0.1em',
+                marginBottom: 8,
+                fontFamily: 'JetBrains Mono, monospace',
+                textTransform: 'uppercase',
+              }}
+            >
+              // ABOUT ME
+            </div>
+            <h2
+              style={{
+                color: '#f0fff4',
+                fontSize: 'var(--fs-2xl)',
+                fontWeight: 700,
+                marginBottom: 20,
+                lineHeight: 1.2,
+              }}
+            >
+              Building systems that
+              <br />
+              <span style={{ color: '#00ff87' }}>actually matter</span>
+            </h2>
+
+            {/* Bio paragraphs */}
+            {aboutStory.map((para, i) => (
+              <p
+                key={i}
+                style={{
+                  color: '#8aab90',
+                  fontSize: 'var(--fs-md)',
+                  lineHeight: 1.75,
+                  marginBottom: 16,
+                  fontFamily: 'JetBrains Mono, monospace',
+                }}
+              >
+                {para}
+              </p>
+            ))}
+
+            {/* Stats grid */}
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(2, 1fr)',
+                gap: 'var(--gap-sm)',
+                margin: '28px 0',
+              }}
+            >
+              {stats.map((stat) => (
+                <div
+                  key={stat.label}
+                  className="glass"
+                  style={{ padding: '14px 18px', textAlign: 'center' }}
+                >
+                  <div
+                    style={{
+                      color: '#00ff87',
+                      fontSize: 'var(--fs-xl)',
+                      fontWeight: 800,
+                      lineHeight: 1,
+                      fontFamily: 'JetBrains Mono, monospace',
+                    }}
+                  >
+                    {stat.value}
+                  </div>
+                  <div
+                    style={{
+                      color: '#3a5a42',
+                      fontSize: 'var(--fs-xs)',
+                      marginTop: 4,
+                      fontFamily: 'JetBrains Mono, monospace',
+                      letterSpacing: '0.04em',
+                    }}
+                  >
+                    {stat.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Download CV */}
+            <a
+              href={profile.resume}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-primary"
+            >
+              {'./download_cv.sh'}
+            </a>
+          </div>
+        </Reveal>
+      </div>
+    </Section>
   );
 }

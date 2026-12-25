@@ -1,7 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 export default function ScrollToTop() {
   const [visible, setVisible] = useState(false);
+  const [hovered, setHovered] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > 500);
@@ -13,31 +14,29 @@ export default function ScrollToTop() {
 
   return (
     <button
+      type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       aria-label="Scroll to top"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
       style={{
         position: 'fixed',
-        bottom: '24px',
-        left: '24px',
+        bottom: 24,
+        left: 24,
         zIndex: 40,
-        background: '#0d0d0d',
-        border: '1px solid #00ff4133',
-        color: '#00ff41',
+        background: hovered ? 'rgba(0, 255, 135, 0.14)' : 'rgba(0, 255, 135, 0.08)',
+        border: hovered
+          ? '1px solid rgba(0, 255, 135, 0.6)'
+          : '1px solid rgba(0, 255, 135, 0.25)',
+        color: '#00ff87',
         fontFamily: 'JetBrains Mono, monospace',
-        fontSize: '11px',
+        fontSize: 11,
         padding: '8px 12px',
-        borderRadius: '3px',
+        borderRadius: 6,
         cursor: 'pointer',
         transition: 'all 0.2s',
-        boxShadow: '0 0 10px #00ff4111',
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.borderColor = '#00ff41';
-        e.currentTarget.style.boxShadow = '0 0 15px #00ff4133';
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.borderColor = '#00ff4133';
-        e.currentTarget.style.boxShadow = '0 0 10px #00ff4111';
+        boxShadow: hovered ? '0 0 12px rgba(0, 255, 135, 0.2)' : 'none',
+        letterSpacing: '0.04em',
       }}
     >
       ↑ top
