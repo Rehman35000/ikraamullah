@@ -1,65 +1,142 @@
-import Icon from './Icon';
-import { Reveal, Section, SectionHeading } from './Section';
+import { motion } from 'framer-motion';
 import { timeline } from '../data/content';
 
 export default function Experience() {
   return (
-    <Section id="experience">
-      <SectionHeading
-        eyebrow="Experience"
-        title="Experience & Education"
-        subtitle="My journey so far — where I've worked and what I've studied."
-      />
+    <section
+      id="experience"
+      style={{ padding: '80px 24px', maxWidth: '900px', margin: '0 auto' }}
+    >
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+      >
+        <div style={{ marginBottom: '40px', fontFamily: 'JetBrains Mono, monospace' }}>
+          <div style={{ color: '#3d7d3d', fontSize: '12px', marginBottom: '4px' }}>
+            ┌──(root㉿ikram)-[~/experience]
+          </div>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '10px',
+              marginBottom: '8px',
+            }}
+          >
+            <span style={{ color: '#00ff41' }}>└─$</span>
+            <span style={{ color: '#7fff7f', fontSize: '14px' }}>
+              cat history.log | sort -r
+            </span>
+          </div>
+          <div style={{ color: '#3d7d3d', fontSize: '11px' }}>
+            {timeline.length} entries found | Experience &amp; Education Timeline
+          </div>
+        </div>
 
-      <div className="relative mx-auto max-w-3xl">
-        {/* Vertical line */}
-        <div className="absolute left-5 top-2 bottom-2 w-px bg-gradient-to-b from-blue-400 to-purple-500 opacity-40 md:left-1/2" />
-
-        <ol className="space-y-10">
-          {timeline.map((entry, i) => {
-            const isLeft = i % 2 === 0;
-            const isWork = entry.type === 'work';
-            return (
-              <li key={`${entry.title}-${entry.period}`} className="relative">
+        <div className="terminal">
+          <div className="terminal-header">
+            <span className="terminal-dot terminal-dot-red" />
+            <span className="terminal-dot terminal-dot-yellow" />
+            <span className="terminal-dot terminal-dot-green" />
+            <span
+              style={{
+                marginLeft: '12px',
+                color: '#3d7d3d',
+                fontSize: '12px',
+                fontFamily: 'JetBrains Mono, monospace',
+              }}
+            >
+              history.log
+            </span>
+          </div>
+          <div
+            style={{
+              padding: '20px',
+              fontFamily: 'JetBrains Mono, monospace',
+              fontSize: '13px',
+            }}
+          >
+            {timeline.map((entry, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, x: -10 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.08, duration: 0.4 }}
+                style={{
+                  borderBottom:
+                    i < timeline.length - 1 ? '1px solid #0a2a0a' : 'none',
+                  padding: '16px 0',
+                  display: 'grid',
+                  gridTemplateColumns: '24px 1fr',
+                  gap: '16px',
+                  alignItems: 'start',
+                }}
+              >
+                {/* Icon */}
                 <div
-                  className={`flex flex-col gap-8 md:flex-row md:items-center ${
-                    isLeft ? '' : 'md:flex-row-reverse'
-                  }`}
+                  style={{
+                    color: '#3d7d3d',
+                    fontSize: '11px',
+                    paddingTop: '2px',
+                    textAlign: 'right',
+                  }}
                 >
-                  {/* Card */}
-                  <Reveal
-                    y={30}
-                    className={`ml-14 w-auto md:ml-0 md:w-1/2 ${
-                      isLeft ? 'md:pr-12 md:text-right' : 'md:pl-12'
-                    }`}
-                  >
-                    <div className="glass rounded-2xl p-6 transition hover:-translate-y-1 hover:border-blue-400/30 hover:shadow-xl hover:shadow-blue-500/10">
-                      <span className="inline-block rounded-full bg-blue-400/10 px-3 py-1 font-mono text-xs font-semibold text-blue-600 dark:text-blue-300">
-                        {entry.period}
-                      </span>
-                      <h3 className="mt-3 text-lg font-bold text-slate-900 dark:text-white">
-                        {entry.title}
-                      </h3>
-                      <p className="text-sm font-medium text-purple-600 dark:text-purple-400">{entry.org}</p>
-                      <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-                        {entry.description}
-                      </p>
-                    </div>
-                  </Reveal>
-
-                  {/* Spacer for the opposite column */}
-                  <div className="hidden md:block md:w-1/2" />
+                  {entry.type === 'education' ? '🎓' : '●'}
                 </div>
-
-                {/* Node */}
-                <span className="absolute left-5 top-6 grid h-10 w-10 -translate-x-1/2 place-items-center rounded-full border border-slate-200 bg-white text-blue-500 shadow-md md:left-1/2 dark:border-white/10 dark:bg-[#0a0a0f] dark:text-blue-400">
-                  <Icon name={isWork ? 'briefcase' : 'graduation'} size={18} />
-                </span>
-              </li>
-            );
-          })}
-        </ol>
-      </div>
-    </Section>
+                <div>
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'flex-start',
+                      flexWrap: 'wrap',
+                      gap: '4px',
+                      marginBottom: '4px',
+                    }}
+                  >
+                    <span
+                      style={{
+                        color: '#00ff41',
+                        fontSize: '13px',
+                        textShadow: '0 0 8px #00ff4155',
+                      }}
+                    >
+                      {entry.title}
+                    </span>
+                    <span style={{ color: '#00d9ff', fontSize: '11px' }}>
+                      [{entry.period}]
+                    </span>
+                  </div>
+                  <div style={{ color: '#00cc33', fontSize: '12px', marginBottom: '6px' }}>
+                    <span style={{ color: '#3d7d3d' }}>@</span> {entry.org}
+                    {entry.type === 'education' && (
+                      <span
+                        style={{ color: '#ffff00', marginLeft: '8px', fontSize: '10px' }}
+                      >
+                        [EDUCATION]
+                      </span>
+                    )}
+                  </div>
+                  <div
+                    style={{
+                      color: '#7fff7f',
+                      fontSize: '12px',
+                      lineHeight: '1.6',
+                      paddingLeft: '8px',
+                      borderLeft: '2px solid #0a2a0a',
+                    }}
+                  >
+                    {entry.description}
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </motion.div>
+    </section>
   );
 }

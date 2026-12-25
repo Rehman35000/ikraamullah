@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import Icon from './Icon';
 import { chatFallback, chatKnowledge, profile } from '../data/content';
 
 const WELCOME =
-  "Hi! 👋 I'm Ikram's portfolio assistant. Ask me about his skills, projects, experience or how to get in touch.";
+  "[IKRAM-OS] Portfolio assistant online. Query about skills, projects, experience or contact.";
 
 /** Pick the best canned answer from the knowledge base. */
 function getAnswer(input) {
@@ -50,19 +49,36 @@ export default function ChatWidget() {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? 'Close chat' : 'Chat about Ikram'}
-        className="fixed bottom-6 right-6 z-50 grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-blue-400 to-emerald-400 text-[#0a0a0f] shadow-xl shadow-blue-500/40 transition hover:scale-105"
+        style={{
+          position: 'fixed',
+          bottom: '24px',
+          right: '24px',
+          zIndex: 50,
+          width: '48px',
+          height: '48px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          background: '#0d0d0d',
+          border: '1px solid #00ff4133',
+          borderRadius: '3px',
+          color: '#00ff41',
+          fontSize: '18px',
+          cursor: 'pointer',
+          fontFamily: 'JetBrains Mono, monospace',
+          boxShadow: '0 0 15px #00ff4111',
+          transition: 'all 0.2s',
+        }}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.borderColor = '#00ff41';
+          e.currentTarget.style.boxShadow = '0 0 20px #00ff4133';
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.borderColor = '#00ff4133';
+          e.currentTarget.style.boxShadow = '0 0 15px #00ff4111';
+        }}
       >
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.span
-            key={open ? 'close' : 'chat'}
-            initial={{ opacity: 0, rotate: -45, scale: 0.6 }}
-            animate={{ opacity: 1, rotate: 0, scale: 1 }}
-            exit={{ opacity: 0, rotate: 45, scale: 0.6 }}
-            transition={{ duration: 0.18 }}
-          >
-            <Icon name={open ? 'close' : 'bot'} size={24} />
-          </motion.span>
-        </AnimatePresence>
+        {open ? '✕' : '>_'}
       </button>
 
       {/* Chat panel */}
@@ -73,88 +89,232 @@ export default function ChatWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.96 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="glass fixed bottom-24 right-6 z-50 flex h-[28rem] w-[22rem] max-w-[calc(100vw-3rem)] flex-col overflow-hidden rounded-3xl shadow-2xl shadow-black/40"
+            style={{
+              position: 'fixed',
+              bottom: '84px',
+              right: '24px',
+              zIndex: 50,
+              width: '360px',
+              maxWidth: 'calc(100vw - 48px)',
+              height: '460px',
+              display: 'flex',
+              flexDirection: 'column',
+              background: '#0d0d0d',
+              border: '1px solid #00ff4133',
+              borderRadius: '6px',
+              overflow: 'hidden',
+              boxShadow: '0 0 30px #00ff4111, 0 20px 60px rgba(0,0,0,0.6)',
+            }}
           >
             {/* Header */}
-            <div className="flex items-center gap-3 border-b border-slate-200 bg-white/60 px-4 py-3 dark:border-white/10 dark:bg-white/5">
-              <span className="rounded-full bg-gradient-to-r from-blue-400 to-purple-500 p-[2px]">
-                <img
-                  src={profile.photo}
-                  alt={profile.name}
-                  className="h-9 w-9 rounded-full object-cover"
-                />
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                background: '#111111',
+                borderBottom: '1px solid #0a2a0a',
+                padding: '10px 14px',
+              }}
+            >
+              <span className="terminal-dot terminal-dot-red" />
+              <span className="terminal-dot terminal-dot-yellow" />
+              <span className="terminal-dot terminal-dot-green" />
+              <span
+                style={{
+                  marginLeft: '8px',
+                  color: '#3d7d3d',
+                  fontSize: '11px',
+                  fontFamily: 'JetBrains Mono, monospace',
+                  flex: 1,
+                }}
+              >
+                portfolio-assistant.sh
               </span>
-              <div className="leading-tight">
-                <p className="text-sm font-semibold text-slate-900 dark:text-white">
-                  {profile.firstName}&apos;s Assistant
-                </p>
-                <p className="flex items-center gap-1.5 text-xs text-emerald-500">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  Online
-                </p>
-              </div>
+              {/* Status dot */}
+              <span
+                style={{
+                  width: '6px',
+                  height: '6px',
+                  borderRadius: '50%',
+                  background: '#00ff41',
+                  boxShadow: '0 0 6px #00ff41',
+                }}
+              />
+              <span
+                style={{
+                  color: '#00ff41',
+                  fontSize: '10px',
+                  fontFamily: 'JetBrains Mono, monospace',
+                }}
+              >
+                ONLINE
+              </span>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close chat"
-                className="ml-auto grid h-8 w-8 place-items-center rounded-lg text-slate-500 transition hover:bg-white/10 dark:text-slate-400"
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  color: '#3d7d3d',
+                  cursor: 'pointer',
+                  fontSize: '14px',
+                  fontFamily: 'monospace',
+                  padding: '0 4px',
+                  transition: 'color 0.2s',
+                }}
+                onMouseEnter={(e) => (e.target.style.color = '#ff0040')}
+                onMouseLeave={(e) => (e.target.style.color = '#3d7d3d')}
               >
-                <Icon name="close" size={16} />
+                ✕
               </button>
             </div>
 
             {/* Messages */}
-            <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
+            <div
+              style={{
+                flex: 1,
+                overflowY: 'auto',
+                padding: '14px',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '10px',
+                scrollbarWidth: 'thin',
+                scrollbarColor: '#00ff4133 transparent',
+              }}
+            >
               {messages.map((m, i) => (
                 <div
                   key={i}
-                  className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                  style={{
+                    display: 'flex',
+                    justifyContent: m.role === 'user' ? 'flex-end' : 'flex-start',
+                  }}
                 >
-                  <p
-                    className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
-                      m.role === 'user'
-                        ? 'rounded-br-sm bg-blue-400 text-[#0a0a0f]'
-                        : 'rounded-bl-sm border border-slate-200 bg-white/80 text-slate-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-200'
-                    }`}
+                  <div
+                    style={{
+                      maxWidth: '85%',
+                      fontFamily: 'JetBrains Mono, monospace',
+                      fontSize: '11px',
+                      lineHeight: '1.6',
+                      padding: '8px 12px',
+                      borderRadius: '3px',
+                      ...(m.role === 'user'
+                        ? {
+                            background: '#001a1a',
+                            border: '1px solid #00d9ff33',
+                            color: '#00d9ff',
+                          }
+                        : {
+                            background: '#001a00',
+                            border: '1px solid #00ff4133',
+                            color: '#7fff7f',
+                          }),
+                    }}
                   >
+                    {m.role === 'bot' && (
+                      <span style={{ color: '#00ff41', marginRight: '6px' }}>
+                        [IKRAM-OS]
+                      </span>
+                    )}
+                    {m.role === 'user' && (
+                      <span style={{ color: '#00d9ff', marginRight: '6px' }}>
+                        [you]
+                      </span>
+                    )}
                     {m.text}
-                  </p>
+                  </div>
                 </div>
               ))}
 
               {typing && (
-                <div className="flex justify-start">
-                  <span className="flex items-center gap-1 rounded-2xl rounded-bl-sm border border-slate-200 bg-white/80 px-4 py-3 dark:border-white/10 dark:bg-white/5">
-                    {[0, 1, 2].map((d) => (
-                      <span
-                        key={d}
-                        className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400"
-                        style={{ animationDelay: `${d * 0.15}s` }}
-                      />
-                    ))}
-                  </span>
+                <div style={{ display: 'flex', justifyContent: 'flex-start' }}>
+                  <div
+                    style={{
+                      background: '#001a00',
+                      border: '1px solid #00ff4133',
+                      borderRadius: '3px',
+                      padding: '8px 12px',
+                      fontFamily: 'JetBrains Mono, monospace',
+                      fontSize: '11px',
+                      color: '#00ff41',
+                    }}
+                  >
+                    [IKRAM-OS] processing
+                    <span style={{ animation: 'blink 1s step-end infinite' }}>
+                      {' '}
+                      ▮
+                    </span>
+                  </div>
                 </div>
               )}
               <div ref={endRef} />
             </div>
 
             {/* Input */}
-            <form onSubmit={handleSubmit} className="border-t border-slate-200 bg-white/60 p-3 dark:border-white/10 dark:bg-white/5">
-              <div className="flex items-center gap-2">
-                <input
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  placeholder="Ask me anything…"
-                  className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-white/80 px-3.5 py-2.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-400/60 focus:ring-2 focus:ring-blue-400/20 dark:border-white/10 dark:bg-white/5 dark:text-slate-100 dark:placeholder:text-slate-500"
-                />
-                <button
-                  type="submit"
-                  aria-label="Send message"
-                  className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-blue-400 to-emerald-400 text-[#0a0a0f] transition hover:opacity-90"
-                >
-                  <Icon name="send" size={18} />
-                </button>
-              </div>
+            <form
+              onSubmit={handleSubmit}
+              style={{
+                borderTop: '1px solid #0a2a0a',
+                padding: '10px 14px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                background: '#080808',
+              }}
+            >
+              <span
+                style={{
+                  color: '#00ff41',
+                  fontFamily: 'JetBrains Mono, monospace',
+                  fontSize: '12px',
+                  flexShrink: 0,
+                }}
+              >
+                $
+              </span>
+              <input
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder="ask me anything..."
+                style={{
+                  flex: 1,
+                  background: 'transparent',
+                  border: 'none',
+                  outline: 'none',
+                  color: '#7fff7f',
+                  fontFamily: 'JetBrains Mono, monospace',
+                  fontSize: '12px',
+                  minWidth: 0,
+                }}
+              />
+              <button
+                type="submit"
+                aria-label="Send message"
+                style={{
+                  background: 'none',
+                  border: '1px solid #00ff4133',
+                  color: '#00ff41',
+                  fontFamily: 'JetBrains Mono, monospace',
+                  fontSize: '11px',
+                  padding: '4px 10px',
+                  borderRadius: '3px',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s',
+                  flexShrink: 0,
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = '#001a00';
+                  e.currentTarget.style.boxShadow = '0 0 8px #00ff4133';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = 'none';
+                  e.currentTarget.style.boxShadow = 'none';
+                }}
+              >
+                SEND
+              </button>
             </form>
           </motion.div>
         )}

@@ -1,40 +1,101 @@
-import Icon from './Icon';
-import { Reveal, Section, SectionHeading } from './Section';
+import { motion } from 'framer-motion';
 import { skillGroups } from '../data/content';
 
 export default function Skills() {
   return (
-    <Section id="skills">
-      <SectionHeading
-        eyebrow="Skills"
-        title="Tech I work with"
-        subtitle="A toolkit I use to design, build, ship and automate modern products."
-      />
+    <section
+      id="skills"
+      style={{ padding: '80px 24px', maxWidth: '1200px', margin: '0 auto' }}
+    >
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+      >
+        <div style={{ marginBottom: '40px', fontFamily: 'JetBrains Mono, monospace' }}>
+          <div style={{ color: '#3d7d3d', fontSize: '12px', marginBottom: '4px' }}>
+            ┌──(root㉿ikram)-[~/skills]
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <span style={{ color: '#00ff41' }}>└─$</span>
+            <span style={{ color: '#7fff7f', fontSize: '14px' }}>
+              tree ./tech-stack --depth 2
+            </span>
+          </div>
+        </div>
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {skillGroups.map((group, i) => (
-          <Reveal key={group.title} delay={(i % 3) * 0.08} className="h-full">
-            <div className="glass group h-full rounded-3xl p-7 transition duration-300 hover:-translate-y-1 hover:border-blue-400/30 hover:shadow-xl hover:shadow-blue-500/10">
-              <div className="mb-5 inline-grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-blue-400 to-purple-500 text-white shadow-lg shadow-blue-500/30">
-                <Icon name={group.icon} size={22} />
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns:
+              'repeat(auto-fill, minmax(min(100%, 320px), 1fr))',
+            gap: '16px',
+          }}
+        >
+          {skillGroups.map((group, i) => (
+            <motion.div
+              key={group.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.08, duration: 0.4 }}
+              className="terminal"
+              style={{ transition: 'border-color 0.3s, box-shadow 0.3s' }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.borderColor = '#00ff4133';
+                e.currentTarget.style.boxShadow = '0 0 15px #00ff4111';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.borderColor = '#0a2a0a';
+                e.currentTarget.style.boxShadow = 'none';
+              }}
+            >
+              <div className="terminal-header">
+                <span className="terminal-dot terminal-dot-red" />
+                <span className="terminal-dot terminal-dot-yellow" />
+                <span className="terminal-dot terminal-dot-green" />
+                <span
+                  style={{
+                    marginLeft: '12px',
+                    color: '#3d7d3d',
+                    fontSize: '11px',
+                    fontFamily: 'JetBrains Mono, monospace',
+                  }}
+                >
+                  {group.title
+                    .toLowerCase()
+                    .replace(/\s+/g, '-')
+                    .replace(/[/]/g, '-')}
+                  /
+                </span>
               </div>
-              <h3 className="mb-4 text-lg font-bold text-slate-900 dark:text-white">
-                {group.title}
-              </h3>
-              <ul className="flex flex-wrap gap-2">
-                {group.skills.map((skill) => (
-                  <li
-                    key={skill}
-                    className="rounded-full border border-slate-200/80 bg-white/60 px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:border-purple-400/50 hover:text-purple-500 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:text-white"
-                  >
-                    {skill}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-        ))}
-      </div>
-    </Section>
+              <div style={{ padding: '16px', fontFamily: 'JetBrains Mono, monospace' }}>
+                <div
+                  style={{
+                    color: '#00ff41',
+                    fontSize: '13px',
+                    marginBottom: '12px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                  }}
+                >
+                  <span>├──</span>
+                  <span style={{ color: '#00d9ff' }}>{group.title}</span>
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                  {group.skills.map((skill, j) => (
+                    <span key={skill} className="tag" style={{ fontSize: '10px' }}>
+                      {j === group.skills.length - 1 ? '└' : '├'} {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </motion.div>
+    </section>
   );
 }

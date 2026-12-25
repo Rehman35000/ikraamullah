@@ -1,5 +1,7 @@
+import { useState, useEffect } from 'react';
+import MatrixRain from './components/MatrixRain';
+import BootSequence from './components/BootSequence';
 import Navbar from './components/Navbar';
-import ParticleBackground from './components/ParticleBackground';
 import Hero from './components/Hero';
 import Projects from './components/Projects';
 import Experience from './components/Experience';
@@ -10,33 +12,41 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ChatWidget from './components/ChatWidget';
 import ScrollToTop from './components/ScrollToTop';
-import useTheme from './hooks/useTheme';
 
 export default function App() {
-  const { theme, toggleTheme } = useTheme();
+  const [booted, setBooted] = useState(
+    () => sessionStorage.getItem('booted') === 'true',
+  );
+
+  useEffect(() => {
+    document.documentElement.classList.add('dark');
+  }, []);
 
   return (
     <>
-      {/* Animated constellation background (fixed, behind everything) */}
-      <ParticleBackground />
-
-      <Navbar theme={theme} toggleTheme={toggleTheme} />
-
-      <main>
-        <Hero />
-        <Projects />
-        <Experience />
-        <About />
-        <Skills />
-        <Certifications />
-        <Contact />
-      </main>
-
-      <Footer />
-
-      {/* Floating helpers */}
-      <ScrollToTop />
-      <ChatWidget />
+      <MatrixRain />
+      {!booted && <BootSequence onComplete={() => setBooted(true)} />}
+      <div
+        className="scanlines"
+        style={{
+          opacity: booted ? 1 : 0,
+          transition: 'opacity 1s ease',
+        }}
+      >
+        <Navbar />
+        <main>
+          <Hero />
+          <Projects />
+          <Experience />
+          <About />
+          <Skills />
+          <Certifications />
+          <Contact />
+        </main>
+        <Footer />
+        <ScrollToTop />
+        <ChatWidget />
+      </div>
     </>
   );
 }

@@ -1,52 +1,78 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 
 /**
- * Reusable scroll-reveal wrapper.
- * Fades + slides its children into view once, when scrolled into the viewport.
- * Respects the user's "reduce motion" preference.
+ * Scroll-reveal wrapper (no Framer Motion dependency).
+ * Fades + slides in when scrolled into view. Respects prefers-reduced-motion.
  */
-export function Reveal({ children, className = '', delay = 0, y = 24 }) {
-  const reduce = useReducedMotion();
+export function Reveal({ children, delay = 0, y = 24 }) {
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(false);
+  const prefersReduced =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  useEffect(() => {
+    if (prefersReduced) {
+      setVisible(true);
+      return;
+    }
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          obs.disconnect();
+        }
+      },
+      { rootMargin: '-60px 0px' },
+    );
+    if (ref.current) obs.observe(ref.current);
+    return () => obs.disconnect();
+  }, [prefersReduced]);
 
   return (
-    <motion.div
-      className={className}
-      initial={reduce ? false : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
+    <div
+      ref={ref}
+      style={{
+        opacity: visible ? 1 : 0,
+        transform: visible ? 'none' : `translateY(${y}px)`,
+        transition: `opacity 0.6s ease ${delay}ms, transform 0.6s ease ${delay}ms`,
+      }}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
 
-/**
- * Standard <section> wrapper with consistent spacing and max width.
- */
-export function Section({ id, className = '', children }) {
+export function Section({ id, children, className = '' }) {
   return (
-    <section id={id} className={`mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 md:py-28 ${className}`}>
+    <section id={id} style={{ scrollMarginTop: '5rem' }} className={className}>
       {children}
     </section>
   );
 }
 
-/**
- * Section heading with an optional gradient eyebrow label and subtitle.
- */
 export function SectionHeading({ eyebrow, title, subtitle }) {
   return (
-    <Reveal className="mx-auto mb-14 max-w-2xl text-center">
+    <div style={{ marginBottom: '48px', fontFamily: 'JetBrains Mono, monospace' }}>
       {eyebrow && (
-        <p className="mb-3 font-mono text-xs font-medium uppercase tracking-[0.25em] text-blue-400">
-          {eyebrow}
-        </p>
+        <div style={{ color: '#3d7d3d', fontSize: '12px', marginBottom: '8px' }}>
+          # {eyebrow}
+        </div>
       )}
-      <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl md:text-5xl dark:text-white">
+      <h2
+        style={{
+          color: '#00ff41',
+          fontSize: 'clamp(24px, 4vw, 40px)',
+          fontWeight: 'bold',
+          marginBottom: '8px',
+          textShadow: '0 0 20px #00ff4166',
+        }}
+      >
         {title}
       </h2>
-      {subtitle && <p className="mt-4 text-slate-500 dark:text-slate-400">{subtitle}</p>}
-    </Reveal>
+      {subtitle && (
+        <p style={{ color: '#7fff7f', fontSize: '14px' }}>{subtitle}</p>
+      )}
+    </div>
   );
 }

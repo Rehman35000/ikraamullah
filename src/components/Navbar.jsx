@@ -1,135 +1,169 @@
-import { useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import Icon from './Icon';
-import { navLinks, profile } from '../data/content';
+import { useState, useEffect } from 'react';
+import { navLinks } from '../data/content';
 import useActiveSection from '../hooks/useActiveSection';
 
-export default function Navbar({ theme, toggleTheme }) {
+export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-
-  const ids = useMemo(() => navLinks.map((l) => l.id), []);
-  const active = useActiveSection(ids);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const activeSection = useActiveSection(navLinks.map((l) => l.id));
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
-    onScroll();
+    const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [open]);
+  const scrollTo = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    setMenuOpen(false);
+  };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 sm:px-4 sm:pt-4">
+    <header
+      style={{
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        right: 0,
+        zIndex: 50,
+        background: scrolled ? 'rgba(0,0,0,0.95)' : '#000000',
+        borderBottom: '1px solid #0a2a0a',
+        backdropFilter: scrolled ? 'blur(10px)' : 'none',
+        transition: 'all 0.3s ease',
+        boxShadow: scrolled ? '0 0 20px #00ff4111' : 'none',
+      }}
+    >
       <nav
-        className={`w-full max-w-4xl rounded-full border border-slate-200/70 bg-white/70 backdrop-blur-xl transition-all duration-300 dark:border-white/10 dark:bg-white/[0.04] ${
-          scrolled ? 'shadow-lg shadow-black/5 dark:shadow-black/40' : 'shadow-md shadow-black/5'
-        }`}
+        style={{
+          maxWidth: '1200px',
+          margin: '0 auto',
+          padding: '0 24px',
+          height: '60px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+        }}
       >
-        <div className="flex items-center justify-between gap-2 px-2.5 py-2 sm:px-3">
-          {/* Left: profile photo + name */}
-          <a href="#home" className="flex items-center gap-2.5 rounded-full pr-2">
-            <span className="rounded-full bg-gradient-to-r from-blue-400 to-purple-500 p-[2px] shadow-md shadow-blue-500/20">
-              <img
-                src={profile.photo}
-                alt={profile.name}
-                width="32"
-                height="32"
-                className="h-8 w-8 rounded-full object-cover"
-              />
-            </span>
-            <span className="hidden text-sm font-bold text-slate-800 sm:block dark:text-white">
-              {profile.brand || profile.name}
-            </span>
-          </a>
+        {/* Logo */}
+        <button
+          onClick={() => scrollTo('home')}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            background: 'none',
+            border: 'none',
+            cursor: 'pointer',
+            fontFamily: 'JetBrains Mono, monospace',
+          }}
+        >
+          <span style={{ color: '#00ff41', fontSize: '14px' }}>[root@ikram ~]$</span>
+          <span
+            style={{
+              color: '#00ff41',
+              fontSize: '14px',
+              animation: 'blink 1s step-end infinite',
+            }}
+          >
+            ▮
+          </span>
+        </button>
 
-          {/* Center: links */}
-          <ul className="hidden items-center gap-0.5 lg:flex">
-            {navLinks.map((link) => {
-              const isActive = active === link.id;
-              return (
-                <li key={link.id}>
-                  <a
-                    href={`#${link.id}`}
-                    className={`relative rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
-                      isActive
-                        ? 'text-slate-900 dark:text-white'
-                        : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="nav-active"
-                        className="absolute inset-0 -z-10 rounded-full bg-slate-900/[0.06] dark:bg-white/10"
-                        transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                      />
-                    )}
-                    {link.label}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-
-          {/* Right: theme toggle + mobile menu */}
-          <div className="flex items-center gap-2">
+        {/* Desktop nav */}
+        <div
+          style={{ display: 'flex', alignItems: 'center', gap: '4px' }}
+          className="hidden md:flex"
+        >
+          {navLinks.map((link) => (
             <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label="Toggle theme"
-              className="grid h-9 w-9 place-items-center rounded-xl border border-slate-200/80 text-slate-600 transition hover:bg-slate-900/5 dark:border-white/10 dark:text-slate-300 dark:hover:bg-white/10"
+              key={link.id}
+              onClick={() => scrollTo(link.id)}
+              style={{
+                background: activeSection === link.id ? '#001a00' : 'transparent',
+                border:
+                  activeSection === link.id
+                    ? '1px solid #00ff4133'
+                    : '1px solid transparent',
+                color: activeSection === link.id ? '#00ff41' : '#3d7d3d',
+                fontFamily: 'JetBrains Mono, monospace',
+                fontSize: '12px',
+                padding: '6px 12px',
+                borderRadius: '3px',
+                cursor: 'pointer',
+                transition: 'all 0.2s',
+                textShadow: activeSection === link.id ? '0 0 10px #00ff41' : 'none',
+              }}
+              onMouseEnter={(e) => {
+                if (activeSection !== link.id) {
+                  e.target.style.color = '#00cc33';
+                  e.target.style.borderColor = '#00ff4122';
+                }
+              }}
+              onMouseLeave={(e) => {
+                if (activeSection !== link.id) {
+                  e.target.style.color = '#3d7d3d';
+                  e.target.style.borderColor = 'transparent';
+                }
+              }}
             >
-              <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={17} />
+              ./{link.label.toLowerCase()}
             </button>
-
-            <button
-              type="button"
-              onClick={() => setOpen((v) => !v)}
-              aria-label="Toggle menu"
-              className="grid h-9 w-9 place-items-center rounded-xl border border-slate-200/80 text-slate-600 lg:hidden dark:border-white/10 dark:text-slate-300"
-            >
-              <Icon name={open ? 'close' : 'menu'} size={18} />
-            </button>
-          </div>
+          ))}
         </div>
 
-        {/* Mobile dropdown (inside the pill) */}
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.25 }}
-              className="overflow-hidden lg:hidden"
-            >
-              <ul className="flex flex-col gap-1 px-3 pb-3">
-                {navLinks.map((link) => (
-                  <li key={link.id}>
-                    <a
-                      href={`#${link.id}`}
-                      onClick={() => setOpen(false)}
-                      className={`block rounded-2xl px-4 py-2.5 text-sm font-medium transition ${
-                        active === link.id
-                          ? 'bg-slate-900/[0.06] text-slate-900 dark:bg-white/10 dark:text-white'
-                          : 'text-slate-500 hover:bg-slate-900/5 dark:text-slate-300 dark:hover:bg-white/5'
-                      }`}
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {/* Mobile hamburger */}
+        <button
+          className="md:hidden"
+          onClick={() => setMenuOpen(!menuOpen)}
+          style={{
+            background: 'none',
+            border: '1px solid #0a2a0a',
+            color: '#00ff41',
+            padding: '6px 10px',
+            borderRadius: '3px',
+            cursor: 'pointer',
+            fontFamily: 'monospace',
+            fontSize: '16px',
+          }}
+          aria-label="Toggle menu"
+        >
+          {menuOpen ? '✕' : '☰'}
+        </button>
       </nav>
+
+      {/* Mobile menu */}
+      {menuOpen && (
+        <div
+          style={{
+            background: '#080808',
+            borderTop: '1px solid #0a2a0a',
+            padding: '8px 24px 16px',
+          }}
+          className="md:hidden"
+        >
+          {navLinks.map((link) => (
+            <button
+              key={link.id}
+              onClick={() => scrollTo(link.id)}
+              style={{
+                display: 'block',
+                width: '100%',
+                textAlign: 'left',
+                background: 'none',
+                border: 'none',
+                color: activeSection === link.id ? '#00ff41' : '#3d7d3d',
+                fontFamily: 'JetBrains Mono, monospace',
+                fontSize: '13px',
+                padding: '10px 0',
+                cursor: 'pointer',
+                borderBottom: '1px solid #0a2a0a',
+              }}
+            >
+              <span style={{ color: '#00ff4166' }}>$</span> ./{link.label.toLowerCase()}
+            </button>
+          ))}
+        </div>
+      )}
     </header>
   );
 }

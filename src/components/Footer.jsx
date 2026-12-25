@@ -1,67 +1,128 @@
-import Icon from './Icon';
-import { navLinks, profile, socials } from '../data/content';
+import { profile, navLinks, socials } from '../data/content';
 
-// Computed once at module load (keeps render pure).
 const YEAR = new Date().getFullYear();
 
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-200 dark:border-white/10">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-3">
-        {/* Brand */}
-        <div>
-          <a href="#home" className="flex items-center gap-2.5 font-bold text-slate-900 dark:text-white">
-            <span className="rounded-full bg-gradient-to-r from-blue-400 to-purple-500 p-[2px]">
-              <img src={profile.photo} alt={profile.name} className="h-8 w-8 rounded-full object-cover" />
-            </span>
-            {profile.name}
-          </a>
-          <p className="mt-4 max-w-xs text-sm text-slate-500 dark:text-slate-400">{profile.title}</p>
-        </div>
+    <footer
+      style={{
+        background: '#080808',
+        borderTop: '1px solid #0a2a0a',
+        padding: '40px 24px 24px',
+        fontFamily: 'JetBrains Mono, monospace',
+      }}
+    >
+      <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+            gap: '32px',
+            marginBottom: '32px',
+          }}
+        >
+          {/* Brand */}
+          <div>
+            <div
+              style={{
+                color: '#00ff41',
+                fontSize: '14px',
+                marginBottom: '8px',
+                textShadow: '0 0 8px #00ff4155',
+              }}
+            >
+              [root@ikram ~]$
+            </div>
+            <div style={{ color: '#3d7d3d', fontSize: '11px', lineHeight: '1.7' }}>
+              Full Stack Developer
+              <br />
+              &amp; AI Automation Expert
+              <br />
+              <span style={{ color: '#00d9ff' }}>{profile.location}</span>
+            </div>
+          </div>
 
-        {/* Quick links */}
-        <nav aria-label="Footer">
-          <h4 className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-            Quick Links
-          </h4>
-          <ul className="mt-4 grid grid-cols-2 gap-2 text-sm">
-            {navLinks.map((link) => (
-              <li key={link.id}>
-                <a
-                  href={`#${link.id}`}
-                  className="text-slate-500 transition hover:text-blue-500 dark:text-slate-400 dark:hover:text-blue-400"
+          {/* Quick links */}
+          <div>
+            <div style={{ color: '#00ff41', fontSize: '12px', marginBottom: '12px' }}>
+              ./navigation
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+              {navLinks.map((link) => (
+                <button
+                  key={link.id}
+                  onClick={() =>
+                    document
+                      .getElementById(link.id)
+                      ?.scrollIntoView({ behavior: 'smooth' })
+                  }
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    color: '#3d7d3d',
+                    fontSize: '12px',
+                    textAlign: 'left',
+                    cursor: 'pointer',
+                    fontFamily: 'JetBrains Mono, monospace',
+                    padding: 0,
+                    transition: 'color 0.2s',
+                  }}
+                  onMouseEnter={(e) => (e.target.style.color = '#00ff41')}
+                  onMouseLeave={(e) => (e.target.style.color = '#3d7d3d')}
                 >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+                  → ./{link.label.toLowerCase()}
+                </button>
+              ))}
+            </div>
+          </div>
 
-        {/* Socials */}
-        <div>
-          <h4 className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-            Connect
-          </h4>
-          <div className="mt-4 flex items-center gap-3">
-            {socials.map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target={s.href.startsWith('http') ? '_blank' : undefined}
-                rel="noreferrer"
-                aria-label={s.label}
-                className="grid h-10 w-10 place-items-center rounded-full border border-slate-200 text-slate-600 transition hover:-translate-y-1 hover:border-blue-400/50 hover:text-blue-500 dark:border-white/10 dark:text-slate-300 dark:hover:text-blue-400"
-              >
-                <Icon name={s.icon} size={18} />
-              </a>
-            ))}
+          {/* Connect */}
+          <div>
+            <div style={{ color: '#00ff41', fontSize: '12px', marginBottom: '12px' }}>
+              ./connect
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+              {socials.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{
+                    color: '#3d7d3d',
+                    fontSize: '12px',
+                    textDecoration: 'none',
+                    transition: 'color 0.2s',
+                  }}
+                  onMouseEnter={(e) => (e.target.style.color = '#00ff41')}
+                  onMouseLeave={(e) => (e.target.style.color = '#3d7d3d')}
+                >
+                  → {s.label}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
 
-      <div className="border-t border-slate-200 py-6 text-center text-sm text-slate-500 dark:border-white/10">
-        © {YEAR} {profile.name}. All rights reserved.
+        <div
+          style={{
+            borderTop: '1px solid #0a2a0a',
+            paddingTop: '20px',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: '8px',
+          }}
+        >
+          <span style={{ color: '#1a4a1a', fontSize: '11px' }}>
+            © {YEAR} {profile.name}. Built with React + Vite + TailwindCSS.
+          </span>
+          <span style={{ color: '#1a4a1a', fontSize: '11px' }}>
+            <span style={{ color: '#00ff4133' }}>$</span> uptime: {YEAR - 2023}+ years
+            coding
+          </span>
+        </div>
       </div>
     </footer>
   );

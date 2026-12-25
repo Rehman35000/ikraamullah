@@ -1,8 +1,5 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import Icon from './Icon';
+import { useState, useEffect } from 'react';
 
-/** Floating "back to top" button (bottom-left, so it clears the chat widget). */
 export default function ScrollToTop() {
   const [visible, setVisible] = useState(false);
 
@@ -12,21 +9,38 @@ export default function ScrollToTop() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  if (!visible) return null;
+
   return (
-    <AnimatePresence>
-      {visible && (
-        <motion.button
-          type="button"
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.8 }}
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          aria-label="Scroll to top"
-          className="fixed bottom-6 left-6 z-40 grid h-12 w-12 place-items-center rounded-full border border-slate-200 bg-white/70 text-slate-600 backdrop-blur-xl transition hover:border-blue-400/50 hover:text-blue-500 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:text-blue-400"
-        >
-          <Icon name="arrowUp" size={20} />
-        </motion.button>
-      )}
-    </AnimatePresence>
+    <button
+      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+      aria-label="Scroll to top"
+      style={{
+        position: 'fixed',
+        bottom: '24px',
+        left: '24px',
+        zIndex: 40,
+        background: '#0d0d0d',
+        border: '1px solid #00ff4133',
+        color: '#00ff41',
+        fontFamily: 'JetBrains Mono, monospace',
+        fontSize: '11px',
+        padding: '8px 12px',
+        borderRadius: '3px',
+        cursor: 'pointer',
+        transition: 'all 0.2s',
+        boxShadow: '0 0 10px #00ff4111',
+      }}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.borderColor = '#00ff41';
+        e.currentTarget.style.boxShadow = '0 0 15px #00ff4133';
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.borderColor = '#00ff4133';
+        e.currentTarget.style.boxShadow = '0 0 10px #00ff4111';
+      }}
+    >
+      ↑ top
+    </button>
   );
 }
