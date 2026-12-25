@@ -21,7 +21,6 @@ export default function About() {
     <section
       id="about"
       className="section-outer"
-      style={{ padding: '80px 24px', maxWidth: '1200px', margin: '0 auto' }}
     >
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -55,7 +54,7 @@ export default function About() {
               neofetch
             </span>
           </div>
-          <div style={{ padding: '24px 28px' }}>
+          <div style={{ padding: 'var(--pad-terminal)' }}>
             <div
               className="about-grid"
               style={{

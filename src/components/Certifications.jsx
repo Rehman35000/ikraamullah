@@ -6,7 +6,6 @@ export default function Certifications() {
     <section
       id="certifications"
       className="section-outer"
-      style={{ padding: '80px 24px', maxWidth: '1200px', margin: '0 auto' }}
     >
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -30,8 +29,8 @@ export default function Certifications() {
           style={{
             display: 'grid',
             gridTemplateColumns:
-              'repeat(auto-fill, minmax(min(100%, 340px), 1fr))',
-            gap: '16px',
+              'repeat(auto-fill, minmax(min(100%, clamp(280px, 24vw, 460px)), 1fr))',
+            gap: 'var(--gap)',
           }}
         >
           {certifications.map((cert, i) => (

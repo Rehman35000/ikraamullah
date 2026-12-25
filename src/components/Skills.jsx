@@ -6,7 +6,6 @@ export default function Skills() {
     <section
       id="skills"
       className="section-outer"
-      style={{ padding: '80px 24px', maxWidth: '1200px', margin: '0 auto' }}
     >
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -30,8 +29,8 @@ export default function Skills() {
           style={{
             display: 'grid',
             gridTemplateColumns:
-              'repeat(auto-fill, minmax(min(100%, 320px), 1fr))',
-            gap: '16px',
+              'repeat(auto-fill, minmax(min(100%, clamp(260px, 22vw, 420px)), 1fr))',
+            gap: 'var(--gap)',
           }}
         >
           {skillGroups.map((group, i) => (

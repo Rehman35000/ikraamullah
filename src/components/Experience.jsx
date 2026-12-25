@@ -6,7 +6,7 @@ export default function Experience() {
     <section
       id="experience"
       className="section-outer"
-      style={{ padding: '80px 24px', maxWidth: '900px', margin: '0 auto' }}
+      style={{ maxWidth: 'var(--mw-lg)' }}
     >
       <motion.div
         initial={{ opacity: 0, y: 20 }}

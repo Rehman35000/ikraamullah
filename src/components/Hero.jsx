@@ -20,14 +20,7 @@ export default function Hero() {
     <section
       id="home"
       className="hero-section"
-      style={{
-        minHeight: '100vh',
-        display: 'flex',
-        alignItems: 'center',
-        padding: '100px 24px 60px',
-        maxWidth: '1200px',
-        margin: '0 auto',
-      }}
+      style={{ width: '100%' }}
     >
       <div style={{ width: '100%' }}>
         {/* Terminal window */}
@@ -36,7 +29,7 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           className="terminal"
-          style={{ maxWidth: '860px', width: '100%', minWidth: 0 }}
+          style={{ maxWidth: 'var(--mw-hero)', width: '100%', minWidth: 0 }}
         >
           {/* Terminal header */}
           <div className="terminal-header">
@@ -56,15 +49,7 @@ export default function Hero() {
           </div>
 
           {/* Terminal body */}
-          <div
-            className="hero-terminal-body"
-            style={{
-              padding: '24px 28px',
-              fontFamily: 'JetBrains Mono, monospace',
-              fontSize: '14px',
-              lineHeight: '1.8',
-            }}
-          >
+          <div className="hero-terminal-body" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
             {/* Command 1 */}
             <div className="kali-prompt kali-prompt-full" style={{ display: 'flex', gap: '10px', marginBottom: '8px' }}>
               <span style={{ color: '#00ff41' }}>┌──(root㉿ikram)-[~]</span>

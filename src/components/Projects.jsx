@@ -6,7 +6,6 @@ export default function Projects() {
     <section
       id="projects"
       className="section-outer"
-      style={{ padding: '80px 24px', maxWidth: '1200px', margin: '0 auto' }}
     >
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -38,8 +37,8 @@ export default function Projects() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 500px), 1fr))',
-            gap: '20px',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, clamp(300px,38vw,560px)), 1fr))',
+            gap: 'var(--gap)',
           }}
         >
           {projects.map((project, i) => (

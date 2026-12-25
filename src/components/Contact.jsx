@@ -74,7 +74,7 @@ export default function Contact() {
     <section
       id="contact"
       className="section-outer"
-      style={{ padding: '80px 24px', maxWidth: '1000px', margin: '0 auto' }}
+      style={{ maxWidth: 'var(--mw-md)' }}
     >
       <motion.div
         initial={{ opacity: 0, y: 20 }}

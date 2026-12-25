@@ -35,10 +35,10 @@ export default function Navbar() {
     >
       <nav
         style={{
-          maxWidth: '1200px',
+          maxWidth: 'var(--mw-nav)',
           margin: '0 auto',
-          padding: '0 24px',
-          height: '60px',
+          padding: '0 var(--pad-x)',
+          height: 'clamp(52px, 4vw, 100px)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
