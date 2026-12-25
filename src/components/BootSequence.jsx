@@ -81,6 +81,7 @@ export default function BootSequence({ onComplete }) {
 
   return (
     <div
+      className="boot-screen"
       style={{
         position: 'fixed',
         inset: 0,
@@ -91,7 +92,7 @@ export default function BootSequence({ onComplete }) {
         justifyContent: 'flex-start',
         padding: '60px 48px',
         fontFamily: "'JetBrains Mono', monospace",
-        fontSize: 'clamp(11px, 1.5vw, 14px)',
+        fontSize: 'clamp(10px, 1.5vw, 14px)',
         lineHeight: '2',
         opacity: fading ? 0 : 1,
         transition: 'opacity 0.6s ease',

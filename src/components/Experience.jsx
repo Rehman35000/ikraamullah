@@ -5,6 +5,7 @@ export default function Experience() {
   return (
     <section
       id="experience"
+      className="section-outer"
       style={{ padding: '80px 24px', maxWidth: '900px', margin: '0 auto' }}
     >
       <motion.div

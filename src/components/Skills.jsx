@@ -5,6 +5,7 @@ export default function Skills() {
   return (
     <section
       id="skills"
+      className="section-outer"
       style={{ padding: '80px 24px', maxWidth: '1200px', margin: '0 auto' }}
     >
       <motion.div

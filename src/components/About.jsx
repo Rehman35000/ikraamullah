@@ -20,6 +20,7 @@ export default function About() {
   return (
     <section
       id="about"
+      className="section-outer"
       style={{ padding: '80px 24px', maxWidth: '1200px', margin: '0 auto' }}
     >
       <motion.div
@@ -56,16 +57,17 @@ export default function About() {
           </div>
           <div style={{ padding: '24px 28px' }}>
             <div
+              className="about-grid"
               style={{
                 display: 'grid',
                 gridTemplateColumns: 'minmax(0, 240px) 1fr',
                 gap: '32px',
               }}
-              className="about-grid"
             >
               {/* Left: Profile */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                 <div
+                  className="neofetch-photo"
                   style={{
                     width: '200px',
                     height: '200px',
@@ -150,6 +152,7 @@ export default function About() {
 
                 {/* Stats */}
                 <div
+                  className="stats-grid"
                   style={{
                     display: 'grid',
                     gridTemplateColumns: 'repeat(2, 1fr)',
@@ -237,14 +240,6 @@ export default function About() {
         </div>
       </motion.div>
 
-      {/* Responsive override */}
-      <style>{`
-        @media (max-width: 640px) {
-          .about-grid {
-            grid-template-columns: 1fr !important;
-          }
-        }
-      `}</style>
     </section>
   );
 }

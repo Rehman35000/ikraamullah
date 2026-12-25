@@ -8,7 +8,7 @@ export default function Footer() {
       style={{
         background: '#080808',
         borderTop: '1px solid #0a2a0a',
-        padding: '40px 24px 24px',
+        padding: 'clamp(24px, 5vw, 40px) clamp(12px, 4vw, 40px) 24px',
         fontFamily: 'JetBrains Mono, monospace',
       }}
     >

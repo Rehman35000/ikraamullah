@@ -57,12 +57,13 @@ export default function Navbar() {
             fontFamily: 'JetBrains Mono, monospace',
           }}
         >
-          <span style={{ color: '#00ff41', fontSize: '14px' }}>[root@ikram ~]$</span>
+          <span className="nav-logo-text" style={{ color: '#00ff41', fontSize: '14px', whiteSpace: 'nowrap' }}>[root@ikram ~]$</span>
           <span
             style={{
               color: '#00ff41',
               fontSize: '14px',
               animation: 'blink 1s step-end infinite',
+              flexShrink: 0,
             }}
           >
             ▮

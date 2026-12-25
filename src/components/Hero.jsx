@@ -19,6 +19,7 @@ export default function Hero() {
   return (
     <section
       id="home"
+      className="hero-section"
       style={{
         minHeight: '100vh',
         display: 'flex',
@@ -35,7 +36,7 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           className="terminal"
-          style={{ maxWidth: '860px' }}
+          style={{ maxWidth: '860px', width: '100%', minWidth: 0 }}
         >
           {/* Terminal header */}
           <div className="terminal-header">
@@ -56,6 +57,7 @@ export default function Hero() {
 
           {/* Terminal body */}
           <div
+            className="hero-terminal-body"
             style={{
               padding: '24px 28px',
               fontFamily: 'JetBrains Mono, monospace',
@@ -64,8 +66,11 @@ export default function Hero() {
             }}
           >
             {/* Command 1 */}
-            <div style={{ display: 'flex', gap: '10px', marginBottom: '8px' }}>
+            <div className="kali-prompt kali-prompt-full" style={{ display: 'flex', gap: '10px', marginBottom: '8px' }}>
               <span style={{ color: '#00ff41' }}>┌──(root㉿ikram)-[~]</span>
+            </div>
+            <div className="kali-prompt-short" style={{ display: 'none', gap: '10px', marginBottom: '8px' }}>
+              <span style={{ color: '#00ff41' }}>┌─[~]</span>
             </div>
             <div style={{ display: 'flex', gap: '10px', marginBottom: '20px' }}>
               <span style={{ color: '#00ff41' }}>└─$</span>
@@ -104,10 +109,11 @@ export default function Hero() {
                 <div style={{ color: '#00cc33', fontSize: '14px', marginBottom: '8px' }}>
                   # {profile.title}
                 </div>
-                <div style={{ color: '#3d7d3d', fontSize: '12px' }}>
+                <div style={{ color: '#3d7d3d', fontSize: '12px', wordBreak: 'break-word' }}>
                   <span style={{ color: '#00ff4166' }}>@</span> {profile.location}
                   <span style={{ color: '#00ff4133', margin: '0 8px' }}>|</span>
-                  <span style={{ color: '#00ff4166' }}>✉</span> {profile.email}
+                  <span style={{ color: '#00ff4166' }}>✉</span>{' '}
+                  <span style={{ wordBreak: 'break-all' }}>{profile.email}</span>
                 </div>
               </motion.div>
             )}
@@ -182,6 +188,7 @@ export default function Hero() {
                   <span style={{ color: '#7fff7f' }}>ls commands/</span>
                 </div>
                 <div
+                  className="hero-ctas"
                   style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginBottom: '20px' }}
                 >
                   <a
@@ -280,7 +287,7 @@ export default function Hero() {
                   <span style={{ color: '#00ff41' }}>└─$</span>
                   <span style={{ color: '#7fff7f' }}>social --list</span>
                 </div>
-                <div style={{ display: 'flex', gap: '16px', marginBottom: '16px' }}>
+                <div className="hero-socials" style={{ display: 'flex', gap: '16px', marginBottom: '16px' }}>
                   {socials.map((s) => (
                     <a
                       key={s.label}

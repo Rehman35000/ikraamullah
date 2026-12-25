@@ -221,3 +221,48 @@
     box-shadow: 0 0 8px #00ff4188;
   }
 }
+
+/* ═══════════════════════════════════════
+   Responsive overrides
+   ═══════════════════════════════════════ */
+
+/* 768px — tablets / large phones */
+@media (max-width: 768px) {
+  .about-grid   { grid-template-columns: 1fr !important; }
+  .contact-grid { grid-template-columns: 1fr !important; }
+  .hero-terminal-body { padding: 16px 14px !important; font-size: 13px !important; }
+  .kali-prompt        { font-size: 11px !important; }
+  .hero-section       { padding: 80px 16px 48px !important; }
+  .section-outer      { padding: 60px 16px !important; }
+  .boot-screen        { padding: 40px 20px !important; font-size: 11px !important; }
+}
+
+/* 480px — small phones */
+@media (max-width: 480px) {
+  .form-row           { grid-template-columns: 1fr !important; }
+  .hero-terminal-body { padding: 12px 10px !important; font-size: 12px !important; }
+  .kali-prompt        { font-size: 10px !important; }
+  .terminal-header    { padding: 8px 10px !important; }
+  .terminal-dot       { width: 10px !important; height: 10px !important; }
+  .hero-section       { padding: 72px 12px 40px !important; }
+  .section-outer      { padding: 48px 12px !important; }
+  .hero-ctas          { flex-direction: column !important; }
+  .hero-ctas > *      { width: 100% !important; text-align: center !important; box-sizing: border-box !important; }
+  .hero-socials       { flex-wrap: wrap !important; gap: 8px !important; }
+  .neofetch-photo     { width: 140px !important; height: 140px !important; }
+  .boot-screen        { padding: 20px 14px !important; font-size: 10px !important; }
+  .tag                { font-size: 9px !important; padding: 1px 6px !important; }
+}
+
+/* 360px — absolute minimum */
+@media (max-width: 360px) {
+  .kali-prompt-full  { display: none !important; }
+  .kali-prompt-short { display: flex !important; }
+  .hero-terminal-body { padding: 10px 8px !important; }
+  .section-outer      { padding: 40px 8px !important; }
+}
+
+/* 1440px+ — large screens */
+@media (min-width: 1440px) {
+  .section-outer { padding: 100px 40px !important; }
+}

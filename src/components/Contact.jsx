@@ -73,6 +73,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
+      className="section-outer"
       style={{ padding: '80px 24px', maxWidth: '1000px', margin: '0 auto' }}
     >
       <motion.div
@@ -411,16 +412,6 @@ export default function Contact() {
         </div>
       </motion.div>
 
-      <style>{`
-        @media (max-width: 640px) {
-          .contact-grid {
-            grid-template-columns: 1fr !important;
-          }
-          .form-row {
-            grid-template-columns: 1fr !important;
-          }
-        }
-      `}</style>
     </section>
   );
 }
